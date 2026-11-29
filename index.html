@@ -203,7 +203,7 @@
   </div>
 </main>
 
-<script>window.FMQ_PUBLIC = {"settings": {"brand": "Facts Meet Quality", "caps": true, "h": 0.8125, "initials": "FMQ", "logo": "", "logoKind": "seal", "prefix": "FMQ", "qrSide": "back", "stock": "regular", "w": 2.75, "qrBase": "https://fmq-slabs.github.io/Slab_Data/#"}, "labels": [{"cert": "FMQ-000001", "cond": "Near Mint", "created": 1793592186813, "grade": "9", "maker": "Pokémon", "name": "Charizard ex", "notes": "", "num": "223/197", "set": "Obsidian Flames", "style": "mosaic", "type": "Fire Red", "var": "Special Illustration Rare", "year": "2023"}, {"cert": "FMQ-000002", "cond": "NEAR MINT", "created": 1793648257906, "grade": "9", "maker": "Pokémon", "name": "PSYDUCK", "notes": "", "num": "039/217", "set": "ASCENDED HEROES EN", "style": "classic", "type": "Water Blue", "var": "POKE BALL REVERSE HOLO", "year": "2026"}, {"cert": "FMQ-000003", "cond": "", "created": 1793650402347, "grade": "9", "maker": "UNIversus", "name": "felicia", "notes": "", "num": "55/144", "set": "Darkstalkers: Warriors of the Night", "style": "pop", "type": "Classic Black", "var": "StaRter Exclusive", "year": "2014"}, {"cert": "FMQ-000004", "cond": "Near Mint", "created": 1794928096308, "grade": "9", "maker": "Pokémon", "name": "slowpoke", "notes": "", "num": "018/131", "set": "prismatic evolutions", "style": "holo", "type": "Classic Black", "var": "REVERSE HOLO", "year": "2025"}, {"cert": "FMQ-000005", "cond": "Mint", "created": 1795210226030, "grade": "9", "maker": "Pokémon", "name": "Vulpix", "notes": "", "num": "91/105", "set": "NEO Destiny", "style": "retro", "type": "Classic Black", "var": "french", "year": "2002"}]};</script>
+<script>window.FMQ_PUBLIC = {"settings": {"brand": "Facts Meet Quality", "caps": true, "h": 0.8267716535433072, "initials": "FMQ", "logo": "", "logoKind": "seal", "prefix": "FMQ", "qrSide": "back", "stock": "regular", "w": 2.744094488188977, "qrBase": "https://fmq-slabs.github.io/Slab_Data/#"}, "labels": [{"cert": "FMQ-000001", "cond": "Near Mint", "created": 1793592186813, "grade": "9", "maker": "Pokémon", "name": "Charizard ex", "notes": "", "num": "223/197", "set": "Obsidian Flames", "style": "mosaic", "type": "Fire Red", "var": "Special Illustration Rare", "year": "2023"}, {"cert": "FMQ-000002", "cond": "NEAR MINT", "created": 1793648257906, "grade": "9", "maker": "Pokémon", "name": "PSYDUCK", "notes": "", "num": "039/217", "set": "ASCENDED HEROES EN", "style": "classic", "type": "Water Blue", "var": "POKE BALL REVERSE HOLO", "year": "2026"}, {"cert": "FMQ-000003", "cond": "", "created": 1793650402347, "grade": "9", "maker": "UNIversus", "name": "felicia", "notes": "", "num": "55/144", "set": "Darkstalkers: Warriors of the Night", "style": "pop", "type": "Classic Black", "var": "StaRter Exclusive", "year": "2014"}, {"cert": "FMQ-000004", "cond": "Near Mint", "created": 1794928096308, "grade": "9", "maker": "Pokémon", "name": "slowpoke", "notes": "", "num": "018/131", "set": "prismatic evolutions", "style": "holo", "type": "Classic Black", "var": "REVERSE HOLO", "year": "2025"}, {"cert": "FMQ-000005", "cond": "Mint", "created": 1795210226030, "grade": "9", "maker": "Pokémon", "name": "Vulpix", "notes": "", "num": "91/105", "set": "NEO Destiny", "style": "retro", "type": "Classic Black", "var": "french", "year": "2002"}]};</script>
 <script>
 /* QR encoder: Kazuhiko Arase (MIT), via qrcode-terminal (Apache-2.0) */
 var QRCodeLib=(function(){var M={};function R(n){n=n.replace('./','');if(!M[n].done){M[n].done=1;var m={exports:{}};M[n].f(m,R);M[n].e=m.exports;}return M[n].e;}
@@ -1548,15 +1548,16 @@ const makerSegs = (L, cMaker, cVar, wMaker, wVar) => [
   {t: (makerText(L) && L.var ? "  •  " : "") + (L.var || ""), c: cVar, w: wVar}
 ];
 // maker (year) above the name, then set • #, then rarity
-function cardText(ctx, L, tx, tw, H, pos, f){
+function cardText(ctx, L, tx, tw, H, pos, f, sz){
+  sz = sz || {maker:H*0.1, set:H*0.115, v:H*0.1};
   ctx.textAlign = "left";
   const mk = makerText(L);
-  if (mk){ ctx.fillStyle = f.maker[2]; fit(ctx, mk, f.maker[0], f.maker[1], H*0.1, tw); ctx.fillText(mk, tx, pos.maker); }
+  if (mk){ ctx.fillStyle = f.maker[2]; fit(ctx, mk, f.maker[0], f.maker[1], sz.maker, tw); ctx.fillText(mk, tx, pos.maker); }
   const name = L.name || "Card name";
   ctx.fillStyle = f.name[2]; fit(ctx, name, f.name[0], f.name[1], pos.nameSize, tw); ctx.fillText(name, tx, pos.name);
   const sl = setLine(L);
-  if (sl){ ctx.fillStyle = f.set[2]; fit(ctx, sl, f.set[0], f.set[1], H*0.115, tw); ctx.fillText(sl, tx, pos.set); }
-  if (L.var){ ctx.fillStyle = f.v[2]; fit(ctx, L.var, f.v[0], f.v[1], H*0.1, tw); ctx.fillText(L.var, tx, sl ? pos.v : pos.set); }
+  if (sl){ ctx.fillStyle = f.set[2]; fit(ctx, sl, f.set[0], f.set[1], sz.set, tw); ctx.fillText(sl, tx, pos.set); }
+  if (L.var){ ctx.fillStyle = f.v[2]; fit(ctx, L.var, f.v[0], f.v[1], sz.v, tw); ctx.fillText(L.var, tx, sl ? pos.v : pos.set); }
 }
 function drawClassicFront(ctx, x, y, W, H, L){
   const c = THEMES[L.type] || "#16161a";
@@ -1697,6 +1698,16 @@ const PAINT = {
     },
     font:{brand:[700,"Oswald, sans-serif"],name:[800,"Inter, sans-serif"],set:[600,"Inter, sans-serif"],det:[400,"Inter, sans-serif"],cert:[700,"Oswald, sans-serif"]},
     col:c=>({brand:neonOf(c),name:"#ffffff",set:"#d2d3e6",det:"#a6a7bd",cert:"#ffffff",label:"#a6a7bd"})
+  },
+  classic: {
+    bg(ctx,x,y,W,H){ ctx.fillStyle="#fff"; ctx.fillRect(x,y,W,H); },
+    frame(ctx,x,y,W,H,c){ ctx.strokeStyle=c; ctx.lineWidth=H*0.035; ctx.strokeRect(x+H*0.0175,y+H*0.0175,W-H*0.035,H-H*0.035); },
+    panel(){},
+    tabFill: c => c,
+    tile(ctx,x,y,s){ ctx.fillStyle="#fff"; ctx.fillRect(x,y,s,s); },
+    grade(ctx,x,y,w,h,c,L){ ctx.fillStyle=c; rr(ctx,x,y,w,h,h*0.1); ctx.fill(); gradeText(ctx,x,y,w,h,L,isLight(c)?"#16161a":"#fff",isLight(c)?"#16161a":"#fff","Oswald, sans-serif",700); },
+    font:{brand:[700,"Oswald, sans-serif"],name:[800,"Inter, sans-serif"],set:[600,"Inter, sans-serif"],det:[400,"Inter, sans-serif"],cert:[700,"Oswald, sans-serif"]},
+    col:c=>({brand:accentOnWhite(c),name:"#111",set:"#333",det:"#555",cert:"#111",label:"#666"})
   },
   foil: {
     bg(ctx,x,y,W,H){ ctx.fillStyle="#fff"; ctx.fillRect(x,y,W,H); },
@@ -2054,6 +2065,12 @@ function brandMark(ctx,tx,baseY,tw,H,color,fw,ff,skipSeal){
   const b = (settings.brand||"").toUpperCase();
   if (b && bw > H*0.2){ ctx.fillStyle = color; fit(ctx,b,fw,ff,ini?H*0.105:H*0.13,bw); ctx.fillText(b, bx, top+bh*0.79); }
 }
+// tab with rounded top corners and a flat bottom
+function tabPath(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h); ctx.beginPath(); ctx.moveTo(x,y+h); ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r); ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r); ctx.lineTo(x+w,y+h); ctx.closePath(); }
+// rounded box; squareTL leaves the top-left corner square where the tab joins it
+function roundedBox(ctx,x,y,w,h,r,squareTL){ r=Math.min(r,w/2,h/2); ctx.beginPath();
+  if (squareTL) ctx.moveTo(x,y); else { ctx.moveTo(x,y+r); ctx.arcTo(x,y,x+r,y,r); }
+  ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r); ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r); ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r); ctx.closePath(); }
 function drawFancy(ctx,x,y,W,H,L,side){
   const P = PAINT[L.style], c = THEMES[L.type] || "#16161a", col = P.col(c);
   ctx.save(); ctx.beginPath(); ctx.rect(x,y,W,H); ctx.clip();
@@ -2062,24 +2079,47 @@ function drawFancy(ctx,x,y,W,H,L,side){
   P.frame(ctx,x,y,W,H,c);
   const pad = H*0.11, ih = H-2*pad;
   if (side === "front"){
-    let left = x + pad;
+    // layout: brand tab (top left) sitting on a separate card-details box, grade box on the right
+    const pd = H*0.08, top = y + pd, ih2 = H - 2*pd;
+    let left = x + pd;
     if (!qrOnBack()){
-      P.tile(ctx,left,y+pad,ih,c);
-      const q = ih*0.7; drawQR(ctx, qrText(L), left+(ih-q)/2, y+pad+ih*0.05, q);
-      ctx.fillStyle="#111"; ctx.textAlign="center"; fit(ctx,L.cert||"",700,"Oswald, sans-serif",ih*0.14,ih*0.86); ctx.fillText(L.cert||"", left+ih/2, y+pad+ih*0.93);
-      left += ih + pad*0.8;
+      P.tile(ctx,left,top,ih2,c);
+      const q = ih2*0.7; drawQR(ctx, qrText(L), left+(ih2-q)/2, top+ih2*0.05, q);
+      ctx.fillStyle="#111"; ctx.textAlign="center"; fit(ctx,L.cert||"",700,"Oswald, sans-serif",ih2*0.14,ih2*0.86); ctx.fillText(L.cert||"", left+ih2/2, top+ih2*0.93);
+      left += ih2 + pd*0.8;
     }
-    const gw = (L.grade||L.cond) ? ih*1.02 : 0, gx = x+W-pad-gw;
-    const pw = (gw ? gx-pad*0.7 : x+W-pad) - left;
-    P.panel(ctx,left,y+pad,pw,ih,c);
-    if (gw) P.grade(ctx,gx,y+pad,gw,ih,c,L);
-    const tx = left + H*0.07, tw = pw - H*0.14;
-    ctx.textAlign = "left";
-    brandRow(ctx,tx,y+pad+ih*0.25,tw,H,P,col);   // seal sits the same distance from the panel's top and left edges
-    const t0 = y + pad;
+    const gw = (L.grade||L.cond) ? ih2*0.95 : 0, gx = x+W-pd-gw;
+    if (gw) P.grade(ctx,gx,top,gw,ih2,c,L);
+    const zoneW = (gw ? gx - H*0.07 : x+W-pd) - left;
+    // brand tab
+    const tabH = H*0.22, tabFill = P.tabFill ? P.tabFill(c) : col.brand, tabInk = isLight(tabFill) ? "#111111" : "#ffffff";
+    const b = (settings.brand||"").toUpperCase(), ini = cleanInitials(settings.initials);
+    const kind = logoKind(), hasImg = kind === "image" && logoImg && logoImg.complete && logoImg.naturalWidth;
+    const mark = kind === "seal" ? tabH*0.95 : hasImg ? tabH*0.75*logoImg.naturalWidth/logoImg.naturalHeight : 0;
+    let fs = H*0.1; ctx.font = `${P.font.brand[0]} ${fs}px ${P.font.brand[1]}`;
+    const maxTabW = zoneW*0.92, padIn = H*0.05;
+    let textW = ctx.measureText(b).width;
+    const room = maxTabW - padIn*2 - (mark ? mark + H*0.035 : 0);
+    while (fs > 3 && textW > room){ fs -= 0.5; ctx.font = `${P.font.brand[0]} ${fs}px ${P.font.brand[1]}`; textW = ctx.measureText(b).width; }
+    const tabW = Math.min(maxTabW, padIn*2 + (mark ? mark + (b ? H*0.035 : 0) : 0) + (b ? textW : 0));
+    const by = top + tabH, bh = ih2 - tabH;
+    // details box first, so the tab sits over its top edge
+    P.panel(ctx,left,by,zoneW,bh,c);
+    ctx.save(); ctx.strokeStyle = tabFill; ctx.lineWidth = Math.max(1, H*0.02);
+    roundedBox(ctx,left,by,zoneW,bh,H*0.07,true); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.fillStyle = tabFill; tabPath(ctx,left,top,tabW,tabH+H*0.01,tabH*0.35); ctx.fill(); ctx.restore();
+    let bx = left + padIn;
+    if (kind === "seal"){ drawSeal(ctx, bx + mark/2, top + tabH/2, mark); bx += mark + H*0.035; }
+    else if (hasImg){ const lh = tabH*0.75; ctx.drawImage(logoImg, bx, top+(tabH-lh)/2, mark, lh); bx += mark + H*0.035; }
+    if (b){ ctx.fillStyle = tabInk; ctx.textAlign = "left"; ctx.font = `${P.font.brand[0]} ${fs}px ${P.font.brand[1]}`;
+      const m = ctx.measureText(b); ctx.fillText(b, bx, top + tabH/2 + m.actualBoundingBoxAscent/2); }
+    // card details inside the box
+    const tx = left + H*0.07, tw = zoneW - H*0.14;
     cardText(ctx, L, tx, tw, H,
-      makerText(L) ? {maker:t0+ih*0.41, name:t0+ih*0.63, set:t0+ih*0.80, v:t0+ih*0.95, nameSize:H*0.17*(P.nameScale||1)} : {name:t0+ih*0.53, set:t0+ih*0.75, v:t0+ih*0.95, nameSize:H*0.2*(P.nameScale||1)},
-      {maker:[700,P.font.set[1],col.set], name:[P.font.name[0],P.font.name[1],col.name], set:[P.font.set[0],P.font.set[1],col.set], v:[P.font.det[0],P.font.det[1],col.det]});
+      makerText(L) ? {maker:by+bh*0.25, name:by+bh*0.53, set:by+bh*0.735, v:by+bh*0.895, nameSize:H*0.15*(P.nameScale||1)}
+                   : {name:by+bh*0.42, set:by+bh*0.68, v:by+bh*0.9, nameSize:H*0.17*(P.nameScale||1)},
+      {maker:[700,P.font.set[1],col.set], name:[P.font.name[0],P.font.name[1],col.name], set:[P.font.set[0],P.font.set[1],col.set], v:[P.font.det[0],P.font.det[1],col.det]},
+      {maker:H*0.085, set:H*0.09, v:H*0.08});
   } else {
     P.tile(ctx,x+pad,y+pad,ih,c);
     const q = ih*0.86; drawQR(ctx, qrText(L), x+pad+(ih-q)/2, y+pad+(ih-q)/2, q);
@@ -2098,7 +2138,7 @@ function drawFancy(ctx,x,y,W,H,L,side){
 // ALL CAPS is applied when shown, so turning it off restores what was typed
 const capsOn = () => settings.caps !== false;
 const shown = L => capsOn() ? Object.assign({}, L, ["name","set","maker","var"].reduce((o,k)=>(o[k]=(L[k]||"").toUpperCase(),o),{})) : L;
-function drawLabel(ctx,x,y,W,H,L){ L = shown(L); (PAINT[L.style] ? drawFancy(ctx,x,y,W,H,L,"front") : drawClassicFront(ctx,x,y,W,H,L)); }
+function drawLabel(ctx,x,y,W,H,L){ L = shown(L); if (!PAINT[L.style]) L = Object.assign({}, L, {style:"classic"}); drawFancy(ctx,x,y,W,H,L,"front"); }
 // back of every label: plain white with only the QR code, the cert number and the tamper seal spot
 function drawBack(ctx,x,y,W,H,L){
   ctx.save();
