@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facts Meet Quality cert lookup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700;800&family=Bangers&family=Alfa+Slab+One&family=Fredoka:wght@700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Press+Start+2P&family=Playfair+Display:wght@700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f4f2ee;--card:#fff;--ink:#16161a;--mut:#6b6b74;--line:#e2dfd8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;padding:16px 14px 60px}
+  main{max-width:760px;margin:0 auto}
+  h1{font:700 30px/1.1 Oswald,sans-serif;letter-spacing:.02em;margin:6px 0 4px;text-transform:uppercase}
+  .sub{color:var(--mut);margin:0 0 6px}
+  .status{font-size:12px;color:var(--mut);margin:0 0 16px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  h2{font:700 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid .full{grid-column:1/-1}
+  label{display:block;font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+  input,select,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:9px;font:15px Inter,sans-serif;background:#fff;color:var(--ink)}
+  textarea{min-height:60px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  button,.btn{border:0;border-radius:10px;padding:11px 16px;font:600 14px Inter,sans-serif;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;display:inline-block}
+  button.ghost,.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  button.small,.btn.small{padding:7px 10px;font-size:13px}
+  button.danger{color:#b3261e}
+  .preview{margin-top:14px;padding:14px;background:repeating-conic-gradient(#eee 0 25%,#fafafa 0 50%) 0 0/16px 16px;border-radius:10px;text-align:center}
+  .preview canvas{max-width:100%;height:auto;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .pvl{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:4px 0 6px}
+  #pvBackWrap .pvl{margin-top:14px}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .gallery button{background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px;color:var(--ink);font:600 12px Inter,sans-serif;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+  .gallery button.on{border-color:var(--ink)}
+  .gallery canvas{width:100%;height:auto;border-radius:3px}
+  .gfit{font-size:11px;font-weight:600}
+  .gfit:empty{display:none}
+  .gfit[data-fit="Best"]{color:#1d7a3a}.gfit[data-fit="Good"]{color:#1d7a3a}.gfit[data-fit="OK"]{color:#8a5a00}.gfit[data-fit="Not"]{color:#b3261e}
+  .item .faces{display:flex;flex-direction:column;gap:4px;width:190px;max-width:52%;flex-shrink:0}
+  .item .faces canvas{width:100%;max-width:100%}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .item{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .item canvas{width:190px;max-width:52%;height:auto;flex-shrink:0;border:1px solid #ddd}
+  .item .btns{display:flex;flex-wrap:wrap;gap:6px}
+  .empty{color:var(--mut);font-style:italic}
+  .note{font-size:13px;color:var(--mut);margin:8px 0 0}
+  .sheet img{width:100%;border:1px solid var(--line);border-radius:6px;margin-top:12px;background:#fff}
+  .howto{background:#fff8e6;border:1px solid #f0dca8;border-radius:10px;padding:10px 12px;font-size:14px}
+  .howto ol{margin:6px 0 0;padding-left:20px}
+  .count{color:var(--mut);font-weight:400;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;font-size:13px}
+  .logoRow{display:flex;align-items:center;gap:10px;margin-top:4px}
+  .logoRow img{max-height:40px;max-width:120px;border:1px solid var(--line);border-radius:6px;padding:3px;background:#fff}
+  .certnext{font:600 13px Inter,sans-serif;color:var(--ink);background:#f1efe9;border-radius:8px;padding:8px 10px}
+  /* cert page */
+  #certView{display:none}
+  .certHead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .certHead img{max-height:48px;max-width:140px}
+  .certHead .ini{font:700 22px Oswald,sans-serif;letter-spacing:.06em;padding:4px 10px;border-radius:8px}
+  .certHead .b{font:700 22px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+  .verified{display:inline-block;font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border-radius:999px;color:#fff}
+  .certNo{font:700 26px Oswald,sans-serif;letter-spacing:.03em;margin:8px 0 2px}
+  table.stats{width:100%;border-collapse:collapse;margin-top:12px}
+  table.stats td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.stats td:first-child{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;width:38%}
+  .gradeBig{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 14px;border-radius:12px;color:#fff}
+  .gradeBig .g{font:700 48px/1 Oswald,sans-serif}
+  .gradeBig .c{font:700 18px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+  .hidden{display:none!important}
+  .pubHead{display:flex;justify-content:center;margin:8px 0 4px}
+  .toggle{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0;margin:0 0 14px;min-height:44px}
+  .toggle input{width:22px;height:22px;margin:0;flex-shrink:0}
+  body.caps .capsable{text-transform:uppercase}
+</style>
+</head>
+<body>
+<main>
+  <!-- ===== CERT LOOKUP VIEW ===== -->
+  <div id="certView">
+    <section id="certBody"></section>
+    <p class="row"><a class="btn ghost small" href="#" id="backLink">← All cards</a></p>
+  </div>
+
+  <!-- ===== MAKER VIEW ===== -->
+  <div id="makerView">
+  <div id="pubHead" class="pubHead hidden"></div>
+  <h1 id="mainTitle">Slab Label Maker</h1>
+  <p class="sub" id="mainSub">Your own branded labels with cert numbers and QR codes that open each card's details.</p>
+  <section id="lookupSec" class="hidden">
+    <h2>Look up a cert</h2>
+    <form id="lookupForm" class="row" style="margin-top:0">
+      <label for="lookupIn" style="flex:1 1 200px">Cert number<input id="lookupIn" placeholder="FMQ-000001" autocomplete="off" autocapitalize="characters"></label>
+      <button type="submit" style="align-self:flex-end">Look up</button>
+    </form>
+  </section>
+  <p class="status" id="status">Loading your collection…</p>
+
+  <div id="editorOnly">
+  <section>
+    <h2>Your company</h2>
+    <div class="grid">
+      <div class="full"><label>Company name<input id="brand" maxlength="40" placeholder="e.g. Facts Meet Quality"></label></div>
+      <div class="full"><label>Initials (your badge, like a grading company's 3 letters)<input id="initials" maxlength="4" placeholder="FMQ"></label></div>
+      <div class="full"><label>Logo<select id="logoKind"><option value="seal">Wobbly Seal (FMQ)</option><option value="image">My uploaded image</option><option value="none">No logo</option></select></label>
+        <div class="logoRow" id="logoUploadRow"><img id="logoPrev" class="hidden" alt="Your logo"><input id="logoFile" type="file" accept="image/*" style="flex:1"><button id="logoRemove" class="ghost small hidden">Remove</button></div>
+      </div>
+      <div><label>Cert prefix<input id="prefix" maxlength="6" placeholder="JV"></label></div>
+      <div><label>Next number<input id="next" type="number" min="1" step="1"></label></div>
+      <div class="full certnext" id="certPreview"></div>
+    </div>
+    <p class="note">Each new label gets the next cert number automatically. Use a short prefix with letters and numbers only, like your initials.</p>
+  </section>
+
+  <section>
+    <h2>Label size</h2>
+    <div class="grid">
+      <div><label>Width (mm)<input id="w" type="number" inputmode="decimal" step="0.5" min="38" max="127"></label></div>
+      <div><label>Height (mm)<input id="h" type="number" inputmode="decimal" step="0.5" min="12" max="51"></label></div>
+      <div class="full"><label>Paper<select id="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label></div>
+      <div class="full"><label>Printing on<select id="stock"><option value="regular">Regular paper or photo paper</option><option value="foil">Holographic foil cardstock (laser printer)</option></select></label></div>
+      <div class="full howto hidden" id="foilTips"><b>Holographic foil tips</b>
+        <ol>
+          <li>The printer can't print white, so anything white on the label shows the shiny foil. Dark, bold parts print solid; light colors and thin gray text fade into the foil.</li>
+          <li>The <b>Foil Shine</b> style is made for this: bold dark text, and a grade number and cert lettering that the foil shines through.</li>
+          <li>QR codes don't scan reliably on foil because of glare, so the QR and cert number go on the back, printed on the plain side of the cardstock.</li>
+          <li>Use foil cardstock labeled <b>laser compatible</b>, since other foil can smear or melt in the printer. Feed it through the manual or bypass tray with the paper type set to heavy cardstock.</li>
+          <li>Let the sheet cool before you touch it, and don't bend the printed areas. Toner can crack or flake off foil.</li>
+          <li>Cardstock is thicker than paper, so test one cut label in your slab case before printing a full sheet.</li>
+        </ol>
+      </div>
+      <div class="full" id="qrSideWrap"><label>QR code &amp; cert number<select id="qrSide"><option value="back">On the back of the label</option><option value="front">On the front of the label</option></select></label></div>
+      <div class="full" id="printModeWrap"><label>How to print the back<select id="printMode"><option value="fold">Fold-over strip (easiest)</option><option value="duplex">Double-sided (front &amp; back sheets)</option></select></label></div>
+    </div>
+    <p class="note">Measure the label window on your slab case. Most self-slab cases are about 67 × 20 mm.</p>
+    <p class="note" id="modeNote"></p>
+    <div class="grid" style="margin-top:12px">
+      <div><label>Tamper seal size (mm)<input id="tamperMM" type="number" inputmode="decimal" step="0.5" min="5" max="25"></label></div>
+      <div><label>Tamper seal shape<select id="tamperShape"><option value="circle">Round</option><option value="square">Square</option></select></label></div>
+      <div class="full"><label class="toggle" style="margin:0"><input type="checkbox" id="tamperPrint"> Print a faint dashed outline where the tamper seal goes</label></div>
+    </div>
+    <p class="note">The back of each label has a spot on the right for your tamper seal. 0.65 in is 16.5 mm.</p>
+  </section>
+
+  <section>
+    <h2 id="formTitle">Add a card</h2>
+    <label class="toggle"><input type="checkbox" id="capsOn"> ALL CAPS for card name, set, maker &amp; variant</label>
+    <div class="grid">
+      <div class="full"><label>Card name<input id="f_name" class="capsable" placeholder="Charizard ex"></label></div>
+      <div class="full"><label>Set<input id="f_set" class="capsable" placeholder="Obsidian Flames"></label></div>
+      <div><label>Card #<input id="f_num" placeholder="223/197"></label></div>
+      <div><label>Year<input id="f_year" inputmode="numeric" placeholder="2023"></label></div>
+      <div class="full"><label>Maker (TCG company)<input id="f_maker" class="capsable" list="makerList" placeholder="Pokémon"></label>
+        <datalist id="makerList"><option value="Pokémon"></option><option value="Wizards of the Coast"></option><option value="Media Factory"></option><option value="Nintendo"></option></datalist></div>
+      <div class="full"><label>Variant / rarity<input id="f_var" class="capsable" placeholder="Special Illustration Rare"></label></div>
+      <div><label>Condition<input id="f_cond" placeholder="Near Mint"></label></div>
+      <div><label>Your grade<input id="f_grade" placeholder="9"></label></div>
+      <div><label>Style<select id="f_style"></select></label></div>
+      <div><label>Color<select id="f_type"></select></label></div>
+      <div class="full"><label>Notes (cert page only)<textarea id="f_notes" placeholder="Centering, surface, where you got it…"></textarea></label></div>
+    </div>
+    <div class="preview"><div class="pvl">Front</div><canvas id="pv"></canvas><div id="pvBackWrap"><div class="pvl">Back</div><canvas id="pvBack"></canvas></div></div>
+    <div class="pvl" style="margin-top:14px">Tap a style to try it</div>
+    <div class="gallery" id="gallery"></div>
+    <div class="row">
+      <button id="saveBtn">Add label</button>
+      <button id="clearBtn" class="ghost">Clear form</button>
+      <button id="applyAllBtn" class="ghost">Use this style on all labels</button>
+    </div>
+  </section>
+  </div>
+
+  <section>
+    <h2 id="listTitle">Your labels <span class="count" id="count"></span></h2>
+    <div class="list" id="list"></div>
+    <div class="row" id="listTools"><button id="csvBtn" class="ghost small">Copy cert list (CSV)</button><span class="note" id="csvMsg"></span></div>
+    <textarea id="csvOut" class="hidden" readonly></textarea>
+  </section>
+
+  <section id="printSec">
+    <h2>Print</h2>
+    <div class="howto">
+      <b>How to print</b>
+      <ol>
+        <li>Tap <b>Make print sheet</b>.</li>
+        <li><span id="saveHint">Tap <b>Download PDF</b>. The PDF pages are exactly your paper size, so the labels print at their true size.</span></li>
+        <li>Print the PDF with scale set to <b>100% / Actual size</b>. Turn off "Fit to page", "Shrink oversized pages" and "Borderless". Don't print the sheet as a photo: photo printing resizes it to fit the paper.</li>
+        <li>Use <b>matte photo paper or cardstock</b>.</li>
+        <li>Check the 50 mm ruler with a real ruler, then cut along the outlines.</li>
+        <li id="foldStep">Fold-over strips: fold at the side marks so the back sits behind the front. Double-sided: print the fronts sheet, put it back in the printer flipped over, then print the backs sheet.</li>
+        <li>Scan one QR code with your phone camera to make sure it reads.</li>
+      </ol>
+    </div>
+    <div class="row"><button id="makeBtn">Make print sheet</button></div>
+    <div id="sheets" class="sheet"></div>
+  </section>
+
+  <section id="advSec">
+    <h2>Advanced</h2>
+    <label>QR link starts with<input id="qrBase"></label>
+    <p class="note">QR codes open this page at the card's cert number. Change this only if you move your cert pages to your own website (the cert number is added to the end).</p>
+  </section>
+  </div>
+</main>
+
+<script>window.FMQ_PUBLIC = {"settings": {"brand": "Facts Meet Quality", "caps": true, "h": 0.8125, "initials": "FMQ", "logo": "", "logoKind": "seal", "prefix": "FMQ", "qrSide": "back", "stock": "regular", "w": 2.75, "qrBase": "https://fmq-slabs.github.io/Slab_Data/#"}, "labels": [{"cert": "FMQ-000001", "cond": "Near Mint", "created": 1793592186813, "grade": "9", "maker": "Pokémon", "name": "Charizard ex", "notes": "", "num": "223/197", "set": "Obsidian Flames", "style": "mosaic", "type": "Fire Red", "var": "Special Illustration Rare", "year": "2023"}, {"cert": "FMQ-000002", "cond": "NEAR MINT", "created": 1793648257906, "grade": "9", "maker": "Pokémon", "name": "PSYDUCK", "notes": "", "num": "039/217", "set": "ASCENDED HEROES EN", "style": "classic", "type": "Water Blue", "var": "POKE BALL REVERSE HOLO", "year": "2026"}, {"cert": "FMQ-000003", "cond": "", "created": 1793650402347, "grade": "9", "maker": "UNIversus", "name": "felicia", "notes": "", "num": "55/144", "set": "Darkstalkers: Warriors of the Night", "style": "pop", "type": "Classic Black", "var": "StaRter Exclusive", "year": "2014"}, {"cert": "FMQ-000004", "cond": "Near Mint", "created": 1794928096308, "grade": "9", "maker": "Pokémon", "name": "slowpoke", "notes": "", "num": "018/131", "set": "prismatic evolutions", "style": "holo", "type": "Classic Black", "var": "REVERSE HOLO", "year": "2025"}, {"cert": "FMQ-000005", "cond": "Mint", "created": 1795210226030, "grade": "9", "maker": "Pokémon", "name": "Vulpix", "notes": "", "num": "91/105", "set": "NEO Destiny", "style": "retro", "type": "Classic Black", "var": "french", "year": "2002"}]};</script>
+<script>
+/* QR encoder: Kazuhiko Arase (MIT), via qrcode-terminal (Apache-2.0) */
+var QRCodeLib=(function(){var M={};function R(n){n=n.replace('./','');if(!M[n].done){M[n].done=1;var m={exports:{}};M[n].f(m,R);M[n].e=m.exports;}return M[n].e;}
+M['QR8bitByte']={f:function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+}};
+M['QRBitBuffer']={f:function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+}};
+M['QRErrorCorrectLevel']={f:function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+}};
+M['QRMaskPattern']={f:function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+}};
+M['QRMath']={f:function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+}};
+M['QRMode']={f:function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+}};
+M['QRPolynomial']={f:function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+}};
+M['QRRSBlock']={f:function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+}};
+M['QRUtil']={f:function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+}};
+M['index']={f:function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};
+return R('index');})();
+
+</script>
+<script>
+const ARTIFACT_URL = "https://claude.ai/artifact/36xREQQLho4JVgaHiG3qyQ";
+const THEMES = {
+  "Classic Black":"#16161a","Fire Red":"#d9381e","Water Blue":"#1e6fd9","Grass Green":"#2e9e48",
+  "Electric Yellow":"#f2c200","Psychic Purple":"#a0369a","Fighting Brown":"#9a4a1e","Dark Night":"#2b2b45",
+  "Dragon Indigo":"#4b3bb5","Fairy Pink":"#e05a9b","Steel Gray":"#6b7a88","Gold":"#b8912f","Silver":"#9aa3ad"
+};
+const $ = id => document.getElementById(id);
+const FIELDS = ["name","set","num","year","maker","var","cond","grade","type","style","notes"];
+// set when this page is the public website: cards and settings are baked in, nothing can be edited
+const PUBLIC = window.FMQ_PUBLIC || null;
+const DEFAULT_SETTINGS = {logoKind:"",initials:"",w:2.65,h:0.8,paper:"letter",brand:"My Collection",prefix:"MC",next:1,logo:"",qrBase:ARTIFACT_URL+"#",qrSide:"back",printMode:"fold",stock:"regular",caps:true};
+const onFoil = () => settings.stock === "foil";
+const qrOnBack = () => onFoil() || settings.qrSide !== "front";
+const printModeEff = () => onFoil() ? "duplex" : (settings.printMode === "duplex" ? "duplex" : "fold");
+
+let settings = Object.assign({}, DEFAULT_SETTINGS);
+let labels = [];
+let editing = null;           // cert being edited
+let db = null, canWrite = true, dbLabelsLoaded = false, dbSettingsSeen = false;
+let logoImg = null;
+let downloads = null;
+
+// ---------- local cache ----------
+function loadCache(){
+  try{
+    const s = JSON.parse(localStorage.getItem("slabLabels"));
+    if (!s) return;
+    if (s.settings){ Object.assign(settings, s.settings); labels = s.labels || []; }
+    else { // older format
+      ["w","h","paper","brand"].forEach(k=>{ if (s[k] !== undefined) settings[k] = s[k]; });
+      labels = s.labels || [];
+    }
+  }catch(e){}
+  labels.forEach(L=>{ if (!L.cert) L.cert = takeCert(); if (!L.created) L.created = Date.now(); });
+}
+function saveCache(){ if (PUBLIC) return; try{ localStorage.setItem("slabLabels", JSON.stringify({settings, labels})); }catch(e){} }
+
+// ---------- cert numbers ----------
+const cleanPrefix = p => (p||"").toUpperCase().replace(/[^A-Z0-9]/g,"") || "MC";
+const fmtCert = n => cleanPrefix(settings.prefix) + "-" + String(n).padStart(6,"0");
+function takeCert(){
+  let n = Math.max(1, parseInt(settings.next)||1), c = fmtCert(n);
+  while (labels.some(L=>L.cert===c)){ n++; c = fmtCert(n); }
+  settings.next = n+1;
+  return c;
+}
+const qrText = L => toAscii((settings.qrBase || (ARTIFACT_URL+"#")) + L.cert);
+const toAscii = s => s.normalize("NFD").replace(/[^\x20-\x7e]/g,"");
+
+// ---------- drawing ----------
+function isLight(hex){ const n=parseInt(hex.slice(1),16); return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255)) > 165; }
+function fit(ctx, text, weight, family, size, maxW){
+  let s = size; ctx.font = `${weight} ${s}px ${family}`;
+  while (s > 3 && ctx.measureText(text).width > maxW){ s -= 0.5; ctx.font = `${weight} ${s}px ${family}`; }
+}
+function drawQR(ctx, text, x, y, size){
+  try{
+    const q = new QRCodeLib(-1, 0); q.addData(text); q.make();
+    const n = q.getModuleCount(), cell = Math.max(1, Math.floor(size/n)), s = cell*n;
+    const ox = Math.round(x + (size-s)/2), oy = Math.round(y + (size-s)/2);
+    ctx.fillStyle = "#000";
+    for (let r=0;r<n;r++) for (let c=0;c<n;c++) if (q.isDark(r,c)) ctx.fillRect(ox+c*cell, oy+r*cell, cell, cell);
+  }catch(e){}
+}
+// "Obsidian Flames • #223/197"
+const setLine = L => [L.set, L.num && ("#"+L.num.replace(/^#/,""))].filter(Boolean).join(" • ");
+// "The Pokémon Company (2023)"
+const makerText = L => L.maker ? L.maker + (L.year ? ` (${L.year})` : "") : (L.year ? `(${L.year})` : "");
+// draws text pieces in a row, shrinking them together to fit
+function drawSegs(ctx, segs, x, y, size, maxW, fam){
+  segs = segs.filter(sg => sg.t); if (!segs.length) return;
+  let k = size;
+  const meas = () => segs.reduce((a, sg) => { ctx.font = `${sg.w} ${k}px ${fam}`; return a + ctx.measureText(sg.t).width; }, 0);
+  while (k > 3 && meas() > maxW) k -= 0.5;
+  let cx = x; ctx.textAlign = "left";
+  segs.forEach(sg => { ctx.font = `${sg.w} ${k}px ${fam}`; ctx.fillStyle = sg.c; ctx.fillText(sg.t, cx, y); cx += ctx.measureText(sg.t).width; });
+}
+const makerSegs = (L, cMaker, cVar, wMaker, wVar) => [
+  {t: makerText(L), c: cMaker, w: wMaker},
+  {t: (makerText(L) && L.var ? "  •  " : "") + (L.var || ""), c: cVar, w: wVar}
+];
+// maker (year) above the name, then set • #, then rarity
+function cardText(ctx, L, tx, tw, H, pos, f){
+  ctx.textAlign = "left";
+  const mk = makerText(L);
+  if (mk){ ctx.fillStyle = f.maker[2]; fit(ctx, mk, f.maker[0], f.maker[1], H*0.1, tw); ctx.fillText(mk, tx, pos.maker); }
+  const name = L.name || "Card name";
+  ctx.fillStyle = f.name[2]; fit(ctx, name, f.name[0], f.name[1], pos.nameSize, tw); ctx.fillText(name, tx, pos.name);
+  const sl = setLine(L);
+  if (sl){ ctx.fillStyle = f.set[2]; fit(ctx, sl, f.set[0], f.set[1], H*0.115, tw); ctx.fillText(sl, tx, pos.set); }
+  if (L.var){ ctx.fillStyle = f.v[2]; fit(ctx, L.var, f.v[0], f.v[1], H*0.1, tw); ctx.fillText(L.var, tx, sl ? pos.v : pos.set); }
+}
+function drawClassicFront(ctx, x, y, W, H, L){
+  const c = THEMES[L.type] || "#16161a";
+  const onC = isLight(c) ? "#16161a" : "#ffffff";
+  const accentText = isLight(c) ? "#7a6200" : c;
+  ctx.save();
+  ctx.fillStyle = "#fff"; ctx.fillRect(x, y, W, H);
+  const bw = Math.max(1, H*0.035);
+
+  ctx.textBaseline = "alphabetic";
+  let qc;
+  if (qrOnBack()){
+    // no QR on the front: color stripe instead
+    qc = H*0.1; ctx.fillStyle = c; ctx.fillRect(x, y, qc, H); qc -= H*0.02;
+  } else {
+    const q = H*0.64, qx = x + H*0.09, qy = y + H*0.065; qc = H*0.82;
+    drawQR(ctx, qrText(L), qx, qy, q);
+    ctx.fillStyle = "#111"; ctx.textAlign = "center";
+    fit(ctx, L.cert || "", 700, "Oswald, sans-serif", H*0.12, qc - H*0.1);
+    ctx.fillText(L.cert || "", qx + q/2, y + H*0.9);
+    ctx.fillStyle = c; ctx.fillRect(x + qc - bw/2, y, bw, H);
+  }
+
+  // grade box
+  const hasGrade = !!(L.grade || L.cond);
+  const gw = hasGrade ? H*0.9 : 0;
+  if (hasGrade){
+    ctx.fillStyle = c; ctx.fillRect(x+W-gw, y, gw, H);
+    ctx.fillStyle = onC; ctx.textAlign = "center";
+    const cx = x+W-gw/2;
+    if (L.cond){ const t=L.cond.toUpperCase(); fit(ctx,t,700,"Oswald, sans-serif",H*0.15,gw*0.84); ctx.fillText(t,cx,y+H*(L.grade?0.29:0.57)); }
+    if (L.grade){ fit(ctx,L.grade,700,"Oswald, sans-serif",H*(L.cond?0.52:0.64),gw*0.84); ctx.fillText(L.grade,cx,y+H*(L.cond?0.83:0.77)); }
+  }
+  ctx.strokeStyle = c; ctx.lineWidth = bw; ctx.strokeRect(x+bw/2, y+bw/2, W-bw, H-bw);
+
+  // text
+  let tx = x + qc + H*0.1;
+  const tw = W - qc - gw - H*0.18;
+  ctx.textAlign = "left";
+  brandMark(ctx, tx, y+H*0.215, tw, H, accentText, 700, "Oswald, sans-serif");
+  cardText(ctx, L, tx, tw, H,
+    makerText(L) ? {maker:y+H*0.37, name:y+H*0.565, set:y+H*0.725, v:y+H*0.885, nameSize:H*0.18} : {name:y+H*0.47, set:y+H*0.67, v:y+H*0.86, nameSize:H*0.22},
+    {maker:[700,"Inter, sans-serif","#222"], name:[800,"Inter, sans-serif","#111"], set:[600,"Inter, sans-serif","#333"], v:[400,"Inter, sans-serif","#555"]});
+  ctx.restore();
+}
+function drawClassicBack(ctx, x, y, W, H, L){
+  const c = THEMES[L.type] || "#16161a";
+  const accentText = isLight(c) ? "#7a6200" : c;
+  ctx.save();
+  ctx.fillStyle = "#fff"; ctx.fillRect(x, y, W, H);
+  const bw = Math.max(1, H*0.035);
+  ctx.fillStyle = c; ctx.fillRect(x, y, H*0.1, H);
+  const q = H*0.72, qx = x + H*0.2, qy = y + (H-q)/2;
+  drawQR(ctx, qrText(L), qx, qy, q);
+  ctx.strokeStyle = c; ctx.lineWidth = bw; ctx.strokeRect(x+bw/2, y+bw/2, W-bw, H-bw);
+  const tx = qx + q + H*0.16; let tw = x + W - tx - H*0.12;
+  { const d = tamperD(H); drawTamperGuide(ctx, x + W - H*0.09 - d/2, y + H/2, d, H); tw -= d + H*0.08; ctx.textAlign = "left"; }
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  brandMark(ctx, tx, y+H*0.235, tw, H, accentText, 700, "Oswald, sans-serif", true);
+  ctx.fillStyle = "#666"; fit(ctx,"CERT NUMBER",600,"Inter, sans-serif",H*0.095,tw); ctx.fillText("CERT NUMBER", tx, y+H*0.43);
+  ctx.fillStyle = "#111"; fit(ctx,L.cert||"",700,"Oswald, sans-serif",H*0.27,tw); ctx.fillText(L.cert||"", tx, y+H*0.69);
+  ctx.fillStyle = "#555"; fit(ctx,"Scan to view card details",400,"Inter, sans-serif",H*0.1,tw); ctx.fillText("Scan to view card details", tx, y+H*0.87);
+  ctx.restore();
+}
+// ---------- styles ----------
+const STYLES = {classic:"Classic", foil:"Foil Shine", holo:"Holo Foil", pop:"Comic Pop", midnight:"Midnight Neon", retro:"Retro Vintage"};
+const FOIL_FIT = {foil:"Best on foil", classic:"Good on foil", pop:"OK on foil", holo:"Not for foil", midnight:"Not for foil", retro:"Not for foil"};
+function rr(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function mixHex(a,b,t){ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A=p(a),B=p(b); return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join(""); }
+function lum(hex){ const n=parseInt(hex.slice(1),16); return 0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255); }
+function rng(seed){ let h=1779033703; for (const ch of String(seed)) h=Math.imul(h^ch.charCodeAt(0),3432918353); return ()=>{ h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); return ((h^=h>>>16)>>>0)/4294967296; }; }
+const accentOnWhite = c => isLight(c) ? "#7a6200" : c;
+const neonOf = c => lum(c) < 70 ? "#7fe3ff" : mixHex(c, "#ffffff", 0.3);
+
+const PAINT = {
+  holo: {
+    bg(ctx,x,y,W,H,c){
+      const g = ctx.createLinearGradient(x,y,x+W,y+H);
+      ["#ffc9e3","#fff1a8","#c4f5d0","#b9e2ff","#dcc6fb","#ffc9e3"].forEach((s,i,a)=>g.addColorStop(i/(a.length-1),s));
+      ctx.fillStyle = g; ctx.fillRect(x,y,W,H);
+      ctx.save(); ctx.globalAlpha = .45; ctx.strokeStyle = "#fff";
+      for (let i=-H, k=0; i<W; i+=H*0.13, k++){ ctx.lineWidth = H*(k%3===0?0.05:0.015); ctx.beginPath(); ctx.moveTo(x+i,y+H); ctx.lineTo(x+i+H*0.7,y); ctx.stroke(); }
+      ctx.restore();
+    },
+    frame(ctx,x,y,W,H,c){ ctx.strokeStyle = c; ctx.lineWidth = H*0.04; ctx.strokeRect(x+H*0.02,y+H*0.02,W-H*0.04,H-H*0.04); },
+    panel(ctx,x,y,w,h){ ctx.save(); ctx.globalAlpha=.94; ctx.fillStyle="#fff"; rr(ctx,x,y,w,h,h*0.12); ctx.fill(); ctx.restore(); },
+    tile(ctx,x,y,s){ ctx.fillStyle="#fff"; rr(ctx,x,y,s,s,s*0.1); ctx.fill(); },
+    grade(ctx,x,y,w,h,c,L){
+      ctx.fillStyle = c; rr(ctx,x,y,w,h,h*0.12); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = h*0.035; rr(ctx,x+h*0.06,y+h*0.06,w-h*0.12,h-h*0.12,h*0.08); ctx.stroke();
+      gradeText(ctx,x,y,w,h,L,isLight(c)?"#16161a":"#fff",isLight(c)?"#16161a":"#fff","Oswald, sans-serif",700);
+    },
+    font:{brand:[700,"Oswald, sans-serif"],name:[800,"Inter, sans-serif"],set:[600,"Inter, sans-serif"],det:[400,"Inter, sans-serif"],cert:[700,"Oswald, sans-serif"]},
+    col:c=>({brand:accentOnWhite(c),name:"#111",set:"#333",det:"#555",cert:"#111",label:"#666"})
+  },
+  pop: {
+    bg(ctx,x,y,W,H,c){
+      ctx.fillStyle = c; ctx.fillRect(x,y,W,H);
+      ctx.fillStyle = isLight(c) ? "rgba(0,0,0,.14)" : "rgba(255,255,255,.2)";
+      const s = H*0.075;
+      for (let gy=0, r=0; gy<=H+s; gy+=s*0.87, r++) for (let gx=(r%2)*s/2; gx<=W+s; gx+=s){
+        const rad = s*0.46*(0.12+0.88*(gx/W)); ctx.beginPath(); ctx.arc(x+gx,y+gy,rad,0,7); ctx.fill();
+      }
+    },
+    frame(ctx,x,y,W,H){ ctx.strokeStyle="#111"; ctx.lineWidth=H*0.035; ctx.strokeRect(x+H*0.0175,y+H*0.0175,W-H*0.035,H-H*0.035); },
+    panel(ctx,x,y,w,h){ const o=h*0.045; ctx.fillStyle="#111"; rr(ctx,x+o,y+o,w,h,h*0.06); ctx.fill(); ctx.fillStyle="#fff"; rr(ctx,x,y,w,h,h*0.06); ctx.fill(); ctx.strokeStyle="#111"; ctx.lineWidth=h*0.03; ctx.stroke(); },
+    tile(ctx,x,y,s){ PAINT.pop.panel(ctx,x,y,s-s*0.045,s-s*0.045); },
+    grade(ctx,x,y,w,h,c,L){
+      const cx=x+w/2, cy=y+h/2, R=Math.min(w,h)/2*1.04, n=14;
+      ctx.beginPath(); for (let i=0;i<n*2;i++){ const a=-Math.PI/2+i*Math.PI/n, r=i%2?R*0.74:R; ctx.lineTo(cx+Math.cos(a)*r, cy+Math.sin(a)*r); } ctx.closePath();
+      ctx.fillStyle = lum(c)>150 ? "#ffffff" : "#ffd400"; ctx.fill(); ctx.strokeStyle="#111"; ctx.lineWidth=h*0.035; ctx.stroke();
+      const lines = [];
+      if (L.cond){ const t=L.cond.toUpperCase(); fit(ctx,t,400,"Bangers, Oswald, sans-serif",h*(L.grade?0.15:0.2),R*1.1); lines.push({t, font:ctx.font, color:"#111"}); }
+      if (L.grade){ fit(ctx,L.grade,400,"Bangers, Oswald, sans-serif",h*(L.cond?0.42:0.55),R*1.05); lines.push({t:L.grade, font:ctx.font, color:"#111"}); }
+      centerStack(ctx, lines, cx, cy, h*0.07);
+    },
+    font:{brand:[400,"Bangers, Oswald, sans-serif"],name:[400,"Bangers, Oswald, sans-serif"],set:[700,"Inter, sans-serif"],det:[600,"Inter, sans-serif"],cert:[400,"Bangers, Oswald, sans-serif"]},
+    nameScale:1.15,
+    col:c=>({brand:accentOnWhite(c),name:"#111",set:"#222",det:"#444",cert:"#111",label:"#444"})
+  },
+  midnight: {
+    bg(ctx,x,y,W,H,c,L){
+      const g = ctx.createRadialGradient(x+W*0.3,y+H*0.2,0,x+W*0.3,y+H*0.2,W*0.9);
+      g.addColorStop(0,"#2a2a44"); g.addColorStop(1,"#09090f"); ctx.fillStyle=g; ctx.fillRect(x,y,W,H);
+      const r = rng(L.cert||L.name||"x"), n = Math.round(W/H*14);
+      for (let i=0;i<n*2;i++){ const a=.25+r()*.6, sx=r()*W, sy=r()*H, sr=H*(0.005+r()*0.011); if (sy>H*0.12 && sy<H*0.88 && sx<W*0.72) continue; ctx.globalAlpha=a; ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(x+sx,y+sy,sr,0,7); ctx.fill(); }
+      ctx.globalAlpha=1;
+    },
+    frame(ctx,x,y,W,H,c){ const n=neonOf(c); ctx.save(); ctx.shadowColor=n; ctx.shadowBlur=H*0.1; ctx.strokeStyle=n; ctx.lineWidth=H*0.022; rr(ctx,x+H*0.045,y+H*0.045,W-H*0.09,H-H*0.09,H*0.07); ctx.stroke(); ctx.restore(); },
+    panel(){},
+    tile(ctx,x,y,s){ ctx.fillStyle="#fff"; rr(ctx,x,y,s,s,s*0.1); ctx.fill(); },
+    grade(ctx,x,y,w,h,c,L){
+      const n=neonOf(c), cx=x+w/2, cy=y+h/2, R=Math.min(w,h)/2*0.9;
+      ctx.save(); ctx.shadowColor=n; ctx.shadowBlur=h*0.14; ctx.strokeStyle=n; ctx.lineWidth=h*0.035; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.stroke(); ctx.restore();
+      ctx.textAlign="center";
+      if (L.cond){ const t=L.cond.toUpperCase(); ctx.fillStyle=n; fit(ctx,t,700,"Oswald, sans-serif",h*0.12,R*1.35); ctx.fillText(t,cx,cy-R*(L.grade?0.38:-0.12)); }
+      if (L.grade){ ctx.fillStyle="#fff"; ctx.save(); ctx.shadowColor=n; ctx.shadowBlur=h*0.08; fit(ctx,L.grade,700,"Oswald, sans-serif",h*(L.cond?0.4:0.5),R*1.45); ctx.fillText(L.grade,cx,cy+R*(L.cond?0.5:0.3)); ctx.restore(); }
+    },
+    font:{brand:[700,"Oswald, sans-serif"],name:[800,"Inter, sans-serif"],set:[600,"Inter, sans-serif"],det:[400,"Inter, sans-serif"],cert:[700,"Oswald, sans-serif"]},
+    col:c=>({brand:neonOf(c),name:"#ffffff",set:"#d2d3e6",det:"#a6a7bd",cert:"#ffffff",label:"#a6a7bd"})
+  },
+  foil: {
+    bg(ctx,x,y,W,H){ ctx.fillStyle="#fff"; ctx.fillRect(x,y,W,H); },
+    frame(ctx,x,y,W,H,c){
+      const dk = mixHex(c,"#000000",0.45);
+      ctx.strokeStyle=dk; ctx.lineWidth=H*0.055; ctx.strokeRect(x+H*0.0275,y+H*0.0275,W-H*0.055,H-H*0.055);
+      ctx.lineWidth=H*0.014; ctx.strokeRect(x+H*0.075,y+H*0.075,W-H*0.15,H-H*0.15);
+    },
+    panel(){},
+    tile(ctx,x,y,s,c){ ctx.fillStyle="#fff"; rr(ctx,x,y,s,s,s*0.08); ctx.fill(); ctx.strokeStyle=mixHex(c,"#000000",0.45); ctx.lineWidth=s*0.03; ctx.stroke(); },
+    grade(ctx,x,y,w,h,c,L){
+      const dk = mixHex(c,"#000000",0.45);
+      ctx.fillStyle=dk; rr(ctx,x,y,w,h,h*0.1); ctx.fill();
+      ctx.strokeStyle="#fff"; ctx.lineWidth=h*0.025; rr(ctx,x+h*0.07,y+h*0.07,w-h*0.14,h-h*0.14,h*0.06); ctx.stroke();
+      gradeText(ctx,x,y,w,h,L,"#fff","#fff","Oswald, sans-serif",700);
+    },
+    font:{brand:[700,"Oswald, sans-serif"],name:[800,"Inter, sans-serif"],set:[700,"Inter, sans-serif"],det:[600,"Inter, sans-serif"],cert:[700,"Oswald, sans-serif"]},
+    col:c=>({brand:mixHex(c,"#000000",0.45),name:"#000",set:"#111",det:"#222",cert:"#000",label:"#222"})
+  },
+  retro: {
+    bg(ctx,x,y,W,H){ ctx.fillStyle="#f5ead2"; ctx.fillRect(x,y,W,H); },
+    frame(ctx,x,y,W,H,c){
+      ctx.strokeStyle=c; ctx.lineWidth=H*0.05; rr(ctx,x+H*0.025,y+H*0.025,W-H*0.05,H-H*0.05,H*0.06); ctx.stroke();
+      ctx.lineWidth=H*0.012; rr(ctx,x+H*0.07,y+H*0.07,W-H*0.14,H-H*0.14,H*0.04); ctx.stroke();
+    },
+    panel(){},
+    tile(ctx,x,y,s,c){ ctx.fillStyle="#fff"; rr(ctx,x,y,s,s,s*0.08); ctx.fill(); },
+    grade(ctx,x,y,w,h,c,L){
+      const cx=x+w/2, cy=y+h/2, R=Math.min(w,h)/2*0.98;
+      ctx.save(); ctx.fillStyle=c; ctx.globalAlpha=.13;
+      for (let i=0;i<24;i+=2){ const a=i*Math.PI/12; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,R*2.2,a,a+Math.PI/12); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+      ctx.fillStyle=c; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.fill();
+      const cream = isLight(c) ? "#2b1d0e" : "#f5ead2";
+      ctx.save(); ctx.strokeStyle=cream; ctx.lineWidth=h*0.014; ctx.setLineDash([h*0.035,h*0.025]); ctx.beginPath(); ctx.arc(cx,cy,R*0.84,0,7); ctx.stroke(); ctx.restore();
+      ctx.textAlign="center"; ctx.fillStyle=cream;
+      if (L.cond){ const t=L.cond.toUpperCase(); fit(ctx,t,700,"Oswald, sans-serif",h*0.1,R*1.2); ctx.fillText(t,cx,cy-R*(L.grade?0.33:-0.1)); }
+      if (L.grade){ fit(ctx,L.grade,400,"'Alfa Slab One', serif",h*(L.cond?0.36:0.46),R*1.3); ctx.fillText(L.grade,cx,cy+R*(L.cond?0.5:0.3)); }
+    },
+    font:{brand:[700,"Oswald, sans-serif"],name:[400,"'Alfa Slab One', serif"],set:[600,"Inter, sans-serif"],det:[400,"Inter, sans-serif"],cert:[400,"'Alfa Slab One', serif"]},
+    nameScale:0.92,
+    col:c=>({brand:mixHex(accentOnWhite(c),"#000000",0.15),name:"#2b1d0e",set:"#5a4630",det:"#7a654c",cert:"#2b1d0e",label:"#7a654c"})
+  }
+};
+// centers lines of text on (cx, cy) using the actual ink of each glyph, so slanted fonts sit visually centered
+// ---------- art styles ----------
+const FAM = { osw:"Oswald, sans-serif", inter:"Inter, sans-serif", pix:"'Press Start 2P', monospace", play:"'Playfair Display', serif", cin:"Cinzel, serif" };
+const STD_FONT = {brand:[700,FAM.osw], name:[800,FAM.inter], set:[600,FAM.inter], det:[400,FAM.inter], cert:[700,FAM.osw]};
+function hexA(hex, a){ const n=parseInt(hex.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
+const seedOf = (L, tag) => tag + (L && (L.cert || L.name) || "x");
+const darkPanel = (a, stroke) => (ctx,x,y,w,h) => { ctx.fillStyle=`rgba(10,8,25,${a})`; rr(ctx,x,y,w,h,h*0.12); ctx.fill(); if (stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=h*0.02; ctx.stroke(); } };
+const lightPanel = (a, stroke) => (ctx,x,y,w,h) => { ctx.fillStyle=`rgba(255,255,255,${a})`; rr(ctx,x,y,w,h,h*0.12); ctx.fill(); if (stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=h*0.025; ctx.stroke(); } };
+const whiteTile = (ctx,x,y,s) => { ctx.fillStyle="#fff"; rr(ctx,x,y,s,s,s*0.1); ctx.fill(); };
+function line(ctx,x1,y1,x2,y2){ ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }
+function sparkle(ctx,cx,cy,r){ ctx.beginPath(); ctx.moveTo(cx,cy-r); ctx.quadraticCurveTo(cx,cy,cx+r,cy); ctx.quadraticCurveTo(cx,cy,cx,cy+r); ctx.quadraticCurveTo(cx,cy,cx-r,cy); ctx.quadraticCurveTo(cx,cy,cx,cy-r); ctx.fill(); }
+
+// a grade badge in one of several shapes, text centered on the letters' ink
+function gradeBadge(ctx,x,y,w,h,L,o){
+  const cx=x+w/2, cy=y+h/2, R=Math.min(w,h)/2*0.92;
+  ctx.save();
+  if (o.glow){ ctx.shadowColor=o.glow; ctx.shadowBlur=h*0.14; }
+  ctx.beginPath();
+  if (o.shape==="circle") ctx.arc(cx,cy,R,0,7);
+  else if (o.shape==="oct"){ const k=R*0.32, l=cx-R, r=cx+R, t=cy-R, b=cy+R;
+    ctx.moveTo(l+k,t); ctx.lineTo(r-k,t); ctx.lineTo(r,t+k); ctx.lineTo(r,b-k); ctx.lineTo(r-k,b); ctx.lineTo(l+k,b); ctx.lineTo(l,b-k); ctx.lineTo(l,t+k); ctx.closePath(); }
+  else if (o.shape==="pixel"){ const p=R*0.2, l=cx-R, r=cx+R, t=cy-R, b=cy+R;
+    ctx.moveTo(l+p,t); ctx.lineTo(r-p,t); ctx.lineTo(r-p,t+p); ctx.lineTo(r,t+p); ctx.lineTo(r,b-p); ctx.lineTo(r-p,b-p); ctx.lineTo(r-p,b); ctx.lineTo(l+p,b); ctx.lineTo(l+p,b-p); ctx.lineTo(l,b-p); ctx.lineTo(l,t+p); ctx.lineTo(l+p,t+p); ctx.closePath(); }
+  else if (o.shape==="flower"){ ctx.fillStyle=o.petal; for (let i=0;i<8;i++){ const a=i*Math.PI/4; ctx.beginPath(); ctx.arc(cx+Math.cos(a)*R*0.62, cy+Math.sin(a)*R*0.62, R*0.38, 0, 7); ctx.fill(); } ctx.beginPath(); ctx.arc(cx,cy,R*0.72,0,7); }
+  else rr(ctx,cx-R,cy-R,2*R,2*R,R*0.28);
+  if (o.fill){ ctx.fillStyle=o.fill; ctx.fill(); }
+  ctx.shadowBlur=0;
+  if (o.stroke){ ctx.strokeStyle=o.stroke; ctx.lineWidth=o.lw||h*0.035; ctx.stroke(); }
+  ctx.restore();
+  const inner = R*(o.shape==="flower" ? 1.2 : 1.5), fam=o.fam||FAM.osw, wt=o.wt||700, lines=[];
+  if (L.cond){ const t=L.cond.toUpperCase(); fit(ctx,t,wt,fam,h*(L.grade?0.12:0.16)*(o.scale||1),inner); lines.push({t,font:ctx.font,color:o.condTxt||o.txt}); }
+  if (L.grade){ fit(ctx,L.grade,wt,fam,h*(L.cond?0.42:0.52)*(o.scale||1),inner*0.95); lines.push({t:L.grade,font:ctx.font,color:o.txt}); }
+  centerStack(ctx,lines,cx,cy,h*0.05);
+}
+
+Object.assign(PAINT, {
+  synth: {
+    bg(ctx,x,y,W,H,c,L){
+      const hz = y+H*0.62, r = rng(seedOf(L,"syn"));
+      const sky = ctx.createLinearGradient(0,y,0,hz); sky.addColorStop(0,"#1b0b3a"); sky.addColorStop(0.55,"#5a1a78"); sky.addColorStop(1,"#ff6a88");
+      ctx.fillStyle = sky; ctx.fillRect(x,y,W,hz-y);
+      ctx.fillStyle = "#fff";
+      for (let i=0;i<W/H*10;i++){ ctx.globalAlpha=.3+r()*.6; ctx.beginPath(); ctx.arc(x+r()*W, y+r()*(hz-y)*0.6, H*(0.004+r()*0.008), 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1;
+      const sx = x+W*(0.45+r()*0.15), sr = H*0.42;
+      ctx.save(); ctx.beginPath(); ctx.rect(x,y,W,hz-y); ctx.clip();
+      const sg = ctx.createLinearGradient(0,hz-sr,0,hz); sg.addColorStop(0,"#ffe66d"); sg.addColorStop(1,"#ff4f8b");
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx,hz,sr,0,7); ctx.fill();
+      ctx.fillStyle = sky;
+      for (let i=0;i<5;i++) ctx.fillRect(sx-sr, hz-sr*0.55+i*sr*0.12, 2*sr, sr*0.025+i*sr*0.012);
+      ctx.restore();
+      ctx.fillStyle = "#140726"; ctx.fillRect(x,hz,W,y+H-hz);
+      ctx.strokeStyle = "#ff3fb4"; ctx.lineWidth = Math.max(1,H*0.01);
+      for (let i=1;i<8;i++){ const t=Math.pow(i/8,1.8), yy=hz+(y+H-hz)*t; line(ctx,x,yy,x+W,yy); }
+      for (let k=-16;k<=16;k++) line(ctx, sx+k*W*0.012, hz, sx+k*W*0.09, y+H);
+      ctx.strokeStyle = "#ffb3e0"; ctx.lineWidth = H*0.012; line(ctx,x,hz,x+W,hz);
+    },
+    frame(ctx,x,y,W,H){ ctx.strokeStyle="#ff3fb4"; ctx.lineWidth=H*0.03; ctx.strokeRect(x+H*0.015,y+H*0.015,W-H*0.03,H-H*0.03); },
+    panel: darkPanel(0.45),
+    tile: whiteTile,
+    grade(ctx,x,y,w,h,c,L){ gradeBadge(ctx,x,y,w,h,L,{shape:"rr",fill:"rgba(20,6,40,.8)",stroke:"#5ff3ff",glow:"#5ff3ff",txt:"#ffffff",condTxt:"#5ff3ff"}); },
+    font: STD_FONT,
+    col: () => ({brand:"#ff9ad5",name:"#ffffff",set:"#ffd6f0",det:"#e6c2ff",cert:"#ffffff",label:"#e6c2ff"})
+  },
+  galaxy: {
+    bg(ctx,x,y,W,H,c,L){
+      const r = rng(seedOf(L,"gal"));
+      ctx.fillStyle = "#06061a"; ctx.fillRect(x,y,W,H);
+      const cols = [c,"#7b2ff7","#ff3d9a","#2ec5ff",c,"#7b2ff7"];
+      ctx.save(); ctx.globalCompositeOperation = "screen";
+      for (let i=0;i<7;i++){ const cx=x+r()*W, cy=y+r()*H, rad=H*(0.45+r()*0.9), g=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);
+        g.addColorStop(0,hexA(cols[i%cols.length],0.6)); g.addColorStop(1,hexA(cols[i%cols.length],0)); ctx.fillStyle=g; ctx.fillRect(x,y,W,H); }
+      ctx.restore();
+      ctx.fillStyle = "#fff";
+      for (let i=0;i<W/H*45;i++){ ctx.globalAlpha=.25+r()*.7; ctx.beginPath(); ctx.arc(x+r()*W,y+r()*H,H*(0.003+r()*0.008),0,7); ctx.fill(); }
+      ctx.globalAlpha = .9;
+      for (let i=0;i<5;i++) sparkle(ctx, x+r()*W, y+r()*H, H*(0.03+r()*0.035));
+      const pts = Array.from({length:5}, ()=>[x+W*(0.55+r()*0.4), y+H*(0.1+r()*0.8)]);
+      ctx.globalAlpha = .35; ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1,H*0.006);
+      for (let i=1;i<pts.length;i++) line(ctx, pts[i-1][0], pts[i-1][1], pts[i][0], pts[i][1]);
+      ctx.globalAlpha = 1;
+    },
+    frame(ctx,x,y,W,H,c){ ctx.strokeStyle=hexA("#ffffff",0.35); ctx.lineWidth=H*0.015; rr(ctx,x+H*0.04,y+H*0.04,W-H*0.08,H-H*0.08,H*0.08); ctx.stroke(); },
+    panel: darkPanel(0.3, "rgba(255,255,255,.2)"),
+    tile: whiteTile,
+    grade(ctx,x,y,w,h,c,L){ const n=neonOf(c); gradeBadge(ctx,x,y,w,h,L,{shape:"circle",fill:"rgba(10,8,30,.45)",stroke:n,glow:n,txt:"#ffffff",condTxt:mixHex(n,"#ffffff",0.5)}); },
+    font: STD_FONT,
+    col: c => ({brand:"#cdbdff",name:"#ffffff",set:"#ece8ff",det:"#c6c2e8",cert:"#ffffff",label:"#c6c2e8"})
+  },
+  mosaic: {
+    bg(ctx,x,y,W,H,c,L){
+      const r = rng(seedOf(L,"mos")), cell = H*0.3, nx = Math.ceil(W/cell), ny = Math.ceil(H/cell);
+      const P = [];
+      for (let j=0;j<=ny;j++){ P[j]=[]; for (let i=0;i<=nx;i++){
+        const edgeX = i===0||i===nx, edgeY = j===0||j===ny;
+        P[j][i] = [x + Math.min(W, i*W/nx) + (edgeX?0:(r()-0.5)*cell*0.7), y + Math.min(H, j*H/ny) + (edgeY?0:(r()-0.5)*cell*0.7)]; } }
+      const pick = () => mixHex(c, r()<0.5 ? "#ffffff" : "#000000", r()*0.45);
+      ctx.strokeStyle = "#1a1a1a"; ctx.lineWidth = H*0.016; ctx.lineJoin = "round";
+      const tri = (a,b,d) => { ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.lineTo(d[0],d[1]); ctx.closePath(); ctx.fillStyle = pick(); ctx.fill(); ctx.stroke(); };
+      for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){ const a=P[j][i], b=P[j][i+1], d=P[j+1][i], e=P[j+1][i+1];
+        if ((i+j)%2){ tri(a,b,e); tri(a,e,d); } else { tri(a,b,d); tri(b,e,d); } }
+    },
+    frame(ctx,x,y,W,H){ ctx.strokeStyle="#1a1a1a"; ctx.lineWidth=H*0.05; ctx.strokeRect(x+H*0.025,y+H*0.025,W-H*0.05,H-H*0.05); },
+    panel: lightPanel(0.93, "#1a1a1a"),
+    tile(ctx,x,y,s){ whiteTile(ctx,x,y,s); ctx.strokeStyle="#1a1a1a"; ctx.lineWidth=s*0.03; ctx.stroke(); },
+    grade(ctx,x,y,w,h,c,L){ gradeBadge(ctx,x,y,w,h,L,{shape:"circle",fill:mixHex(c,"#000000",0.35),stroke:"#1a1a1a",lw:h*0.06,txt:"#ffffff"}); },
+    font: STD_FONT,
+    col: c => ({brand:mixHex(accentOnWhite(c),"#000000",0.15),name:"#141414",set:"#2b2b2b",det:"#4a4a4a",cert:"#141414",label:"#4a4a4a"})
+  },
+  topo: {
+    bg(ctx,x,y,W,H,c,L){
+      const r = rng(seedOf(L,"topo"));
+      ctx.fillStyle = mixHex(c,"#ffffff",0.87); ctx.fillRect(x,y,W,H);
+      const ink = mixHex(c,"#ffffff",0.25);
+      const hills = [{cx:x+W*(0.15+r()*0.3), cy:y+H*(0.2+r()*0.6), n:16}, {cx:x+W*(0.6+r()*0.3), cy:y+H*(0.2+r()*0.6), n:11}];
+      hills.forEach(hl => { const p=[r()*6,r()*6,r()*6];
+        for (let k=1;k<=hl.n;k++){ const R=k*H*0.1; ctx.beginPath();
+          for (let s=0;s<=72;s++){ const a=s/72*Math.PI*2, rad=R*(1+0.16*Math.sin(3*a+p[0])+0.09*Math.sin(5*a+p[1])+0.05*Math.sin(2*a+p[2]));
+            const px=hl.cx+Math.cos(a)*rad, py=hl.cy+Math.sin(a)*rad*0.8; s ? ctx.lineTo(px,py) : ctx.moveTo(px,py); }
+          ctx.closePath(); ctx.globalAlpha = k%4===0 ? 0.7 : 0.4; ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1, H*(k%4===0 ? 0.013 : 0.007)); ctx.stroke(); } });
+      ctx.globalAlpha = 1;
+    },
+    frame(ctx,x,y,W,H,c){ ctx.strokeStyle=mixHex(c,"#000000",0.2); ctx.lineWidth=H*0.03; ctx.strokeRect(x+H*0.015,y+H*0.015,W-H*0.03,H-H*0.03); },
+    panel: lightPanel(0.68),
+    tile: whiteTile,
+    grade(ctx,x,y,w,h,c,L){ const on = isLight(c) ? "#16161a" : "#ffffff"; gradeBadge(ctx,x,y,w,h,L,{shape:"rr",fill:c,stroke:"#ffffff",lw:h*0.035,txt:on}); },
+    font: STD_FONT,
+    col: c => ({brand:accentOnWhite(c),name:"#141414",set:"#2f2f2f",det:"#4f4f4f",cert:"#141414",label:"#4f4f4f"})
+  },
+  waves: {
+    bg(ctx,x,y,W,H,c,L){
+      const r = rng(seedOf(L,"wav"));
+      const sky = ctx.createLinearGradient(0,y,0,y+H); sky.addColorStop(0,mixHex(c,"#ffffff",0.88)); sky.addColorStop(1,mixHex(c,"#ffffff",0.6));
+      ctx.fillStyle = sky; ctx.fillRect(x,y,W,H);
+      for (let i=0;i<5;i++){
+        const y0 = y+H*(0.22+i*0.17), amp = H*(0.035+r()*0.04), f = (1.5+r()*2)*Math.PI*2/W, ph = r()*6;
+        const col = i<2 ? mixHex(c,"#ffffff",0.55-i*0.22) : mixHex(c,"#000000",(i-1)*0.14);
+        const yAt = xx => y0 + amp*Math.sin(f*(xx-x)+ph) + amp*0.4*Math.sin(f*2.3*(xx-x)+ph*1.7);
+        ctx.beginPath(); ctx.moveTo(x,y+H);
+        for (let xx=x; xx<=x+W+2; xx+=W/120) ctx.lineTo(xx, yAt(xx));
+        ctx.lineTo(x+W,y+H); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+        ctx.beginPath(); for (let xx=x; xx<=x+W+2; xx+=W/120) xx===x ? ctx.moveTo(xx,yAt(xx)) : ctx.lineTo(xx,yAt(xx));
+        ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = Math.max(1,H*0.01); ctx.stroke();
+      }
+    },
+    frame(ctx,x,y,W,H,c){ ctx.strokeStyle="#ffffff"; ctx.lineWidth=H*0.03; rr(ctx,x+H*0.04,y+H*0.04,W-H*0.08,H-H*0.08,H*0.1); ctx.stroke(); },
+    panel: lightPanel(0.74),
+    tile: whiteTile,
+    grade(ctx,x,y,w,h,c,L){ const on = isLight(c) ? "#16161a" : "#ffffff"; gradeBadge(ctx,x,y,w,h,L,{shape:"circle",fill:mixHex(c,"#000000",0.15),stroke:"#ffffff",lw:h*0.04,txt:on}); },
+    font: STD_FONT,
+    col: c => ({brand:accentOnWhite(c),name:"#10202e",set:"#24384a",det:"#46596b",cert:"#10202e",label:"#46596b"})
+  },
+  pixel: {
+    bg(ctx,x,y,W,H,c,L){
+      const r = rng(seedOf(L,"pix")), p = H/20, n = neonOf(c);
+      ctx.fillStyle = "#15122b"; ctx.fillRect(x,y,W,H);
+      const pal = ["#ffffff","#ffd23f",n,"#ff5e9c","#5ef2ff"];
+      for (let i=0;i<W/H*28;i++){ ctx.globalAlpha=.5+r()*.5; ctx.fillStyle=pal[Math.floor(r()*pal.length)];
+        ctx.fillRect(x+Math.floor(r()*W/p)*p, y+Math.floor(r()*H*0.6/p)*p, p, p); }
+      ctx.globalAlpha = 1;
+      const ph = r()*6, cols = Math.ceil(W/p);
+      for (let i=0;i<cols;i++){ const hgt = 2 + Math.round(3*Math.abs(Math.sin(i*0.35+ph)) + 2*Math.abs(Math.sin(i*0.11+ph*2)));
+        for (let j=0;j<hgt;j++){ ctx.fillStyle = j===hgt-1 ? mixHex(c,"#ffffff",0.25) : mixHex(c,"#000000",0.2+0.1*((i+j)%2)); ctx.fillRect(x+i*p, y+H-(j+1)*p, p, p); } }
+    },
+    frame(ctx,x,y,W,H,c){ const p=H/20; ctx.fillStyle=neonOf(c);
+      ctx.fillRect(x+p,y,W-2*p,p); ctx.fillRect(x+p,y+H-p,W-2*p,p); ctx.fillRect(x,y+p,p,H-2*p); ctx.fillRect(x+W-p,y+p,p,H-2*p); },
+    panel(ctx,x,y,w,h){ ctx.fillStyle="rgba(0,0,0,.62)"; ctx.fillRect(x,y,w,h); ctx.strokeStyle="#ffffff"; ctx.lineWidth=h*0.025; ctx.strokeRect(x,y,w,h); },
+    tile(ctx,x,y,s){ ctx.fillStyle="#fff"; ctx.fillRect(x,y,s,s); },
+    grade(ctx,x,y,w,h,c,L){ gradeBadge(ctx,x,y,w,h,L,{shape:"pixel",fill:c,stroke:"#ffffff",lw:h*0.03,txt:isLight(c)?"#15122b":"#ffffff",fam:FAM.pix,wt:400,scale:0.8}); },
+    font: {brand:[400,FAM.pix], name:[400,FAM.pix], set:[600,FAM.inter], det:[400,FAM.inter], cert:[400,FAM.pix]},
+    nameScale: 0.8,
+    col: c => ({brand:neonOf(c),name:"#ffffff",set:"#e8e6ff",det:"#bdbadc",cert:"#ffffff",label:"#bdbadc"})
+  },
+  botanical: {
+    bg(ctx,x,y,W,H,c,L){
+      const r = rng(seedOf(L,"bot"));
+      ctx.fillStyle = mixHex(c,"#ffffff",0.9); ctx.fillRect(x,y,W,H);
+      for (let i=0;i<W/H*6;i++){ const lx=x+r()*W, ly=y+r()*H, a=r()*Math.PI;
+        ctx.save(); ctx.translate(lx,ly); ctx.rotate(a); ctx.globalAlpha=.45; ctx.fillStyle=mixHex("#5f9e6e","#ffffff",r()*0.3);
+        ctx.beginPath(); ctx.ellipse(0,0,H*0.13,H*0.045,0,0,7); ctx.fill(); ctx.restore(); }
+      const pal = [mixHex(c,"#ffffff",0.45),"#ffc8dd","#ffffff",mixHex(c,"#ffffff",0.2),"#ffe1a8"];
+      for (let i=0;i<W/H*7;i++){ const fx=x+r()*W, fy=y+r()*H, pl=H*(0.06+r()*0.07), rot=r()*Math.PI, col=pal[Math.floor(r()*pal.length)];
+        ctx.save(); ctx.translate(fx,fy); ctx.rotate(rot); ctx.globalAlpha=.75; ctx.fillStyle=col;
+        for (let k=0;k<5;k++){ ctx.rotate(Math.PI*2/5); ctx.beginPath(); ctx.ellipse(pl*0.55,0,pl*0.55,pl*0.32,0,0,7); ctx.fill(); }
+        ctx.globalAlpha=.9; ctx.fillStyle="#f6b93b"; ctx.beginPath(); ctx.arc(0,0,pl*0.22,0,7); ctx.fill(); ctx.restore(); }
+      ctx.globalAlpha = 1;
+    },
+    frame(ctx,x,y,W,H,c){ ctx.strokeStyle=mixHex(c,"#000000",0.1); ctx.lineWidth=H*0.02; rr(ctx,x+H*0.03,y+H*0.03,W-H*0.06,H-H*0.06,H*0.12); ctx.stroke(); },
+    panel: lightPanel(0.7),
+    tile: whiteTile,
+    grade(ctx,x,y,w,h,c,L){ gradeBadge(ctx,x,y,w,h,L,{shape:"flower",petal:mixHex(c,"#ffffff",0.5),fill:c,txt:isLight(c)?"#2a1e2b":"#ffffff",fam:FAM.play,wt:700}); },
+    font: {brand:[700,FAM.osw], name:[700,FAM.play], set:[600,FAM.inter], det:[400,FAM.inter], cert:[700,FAM.play]},
+    col: c => ({brand:accentOnWhite(c),name:"#2a1e2b",set:"#4a3b4c",det:"#6d5f6f",cert:"#2a1e2b",label:"#6d5f6f"})
+  },
+  artdeco: {
+    bg(ctx,x,y,W,H){
+      ctx.fillStyle = "#0e0e10"; ctx.fillRect(x,y,W,H);
+      const gold = ctx.createLinearGradient(x,y,x+W,y+H); gold.addColorStop(0,"#8a6d1f"); gold.addColorStop(0.5,"#f3d27a"); gold.addColorStop(1,"#b8912f");
+      ctx.strokeStyle = gold; ctx.globalAlpha = .5; ctx.lineWidth = Math.max(1,H*0.008);
+      const ox = x+W-H*0.55, oy = y+H*1.08;
+      for (let a=196; a<=344; a+=6){ const t=a*Math.PI/180; line(ctx, ox, oy, ox+Math.cos(t)*W, oy+Math.sin(t)*W); }
+      ctx.globalAlpha = .7;
+      for (let k=1;k<=3;k++){ ctx.beginPath(); ctx.arc(ox, oy, H*0.18*k, Math.PI, 2*Math.PI); ctx.stroke(); }
+      for (let i=0;i<W/(H*0.18);i++){ const cx=x+H*0.09+i*H*0.18; ctx.beginPath(); ctx.moveTo(cx-H*0.05,y+H*0.1); ctx.lineTo(cx,y+H*0.06); ctx.lineTo(cx+H*0.05,y+H*0.1); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    },
+    frame(ctx,x,y,W,H){
+      const gold = ctx.createLinearGradient(x,y,x+W,y+H); gold.addColorStop(0,"#b8912f"); gold.addColorStop(0.5,"#f3d27a"); gold.addColorStop(1,"#b8912f");
+      ctx.strokeStyle = gold; ctx.lineWidth = H*0.025; ctx.strokeRect(x+H*0.02,y+H*0.02,W-H*0.04,H-H*0.04);
+      ctx.lineWidth = H*0.008; ctx.strokeRect(x+H*0.05,y+H*0.05,W-H*0.1,H-H*0.1);
+      ctx.fillStyle = gold; const d = H*0.05;
+      [[x+H*0.05,y+H*0.05],[x+W-H*0.05,y+H*0.05],[x+H*0.05,y+H-H*0.05],[x+W-H*0.05,y+H-H*0.05]].forEach(([cx,cy]) => {
+        ctx.beginPath(); ctx.moveTo(cx,cy-d); ctx.lineTo(cx+d,cy); ctx.lineTo(cx,cy+d); ctx.lineTo(cx-d,cy); ctx.closePath(); ctx.fill(); });
+    },
+    panel(ctx,x,y,w,h){ ctx.fillStyle="rgba(14,14,16,.7)"; ctx.fillRect(x,y,w,h); },
+    tile(ctx,x,y,s){ whiteTile(ctx,x,y,s); ctx.strokeStyle="#d4af37"; ctx.lineWidth=s*0.03; ctx.stroke(); },
+    grade(ctx,x,y,w,h,c,L){ gradeBadge(ctx,x,y,w,h,L,{shape:"oct",fill:"#0e0e10",stroke:"#e2c063",lw:h*0.035,txt:"#f3d27a",condTxt:"#e2c063",fam:FAM.cin,wt:700}); },
+    font: {brand:[700,FAM.cin], name:[700,FAM.cin], set:[600,FAM.inter], det:[400,FAM.inter], cert:[700,FAM.cin]},
+    col: () => ({brand:"#f3d27a",name:"#fff7e0",set:"#eadcae",det:"#c7b684",cert:"#f3d27a",label:"#c7b684"})
+  }
+});
+Object.assign(STYLES, {synth:"Synthwave Sunset", galaxy:"Cosmic Nebula", mosaic:"Stained Glass", topo:"Topographic", waves:"Ocean Waves", pixel:"8-Bit Arcade", botanical:"Petal Garden", artdeco:"Art Deco"});
+Object.assign(FOIL_FIT, {synth:"Not for foil", galaxy:"Not for foil", mosaic:"Not for foil", topo:"OK on foil", waves:"Not for foil", pixel:"Not for foil", botanical:"OK on foil", artdeco:"Not for foil"});
+
+function centerStack(ctx, lines, cx, cy, gap){
+  if (!lines.length) return;
+  const m = lines.map(l => { ctx.font = l.font; const t = ctx.measureText(l.t);
+    return {a:t.actualBoundingBoxAscent, d:t.actualBoundingBoxDescent, l:t.actualBoundingBoxLeft, r:t.actualBoundingBoxRight}; });
+  let y = cy - (m.reduce((s, x) => s + x.a + x.d, 0) + gap*(lines.length-1)) / 2;
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  lines.forEach((l, i) => { y += m[i].a; ctx.font = l.font; ctx.fillStyle = l.color;
+    ctx.fillText(l.t, cx - (m[i].r - m[i].l)/2, y); y += m[i].d + gap; });
+}
+function gradeText(ctx,x,y,w,h,L,c1,c2,fam,wt){
+  const cx=x+w/2; ctx.textAlign="center";
+  if (L.cond){ const t=L.cond.toUpperCase(); ctx.fillStyle=c1; fit(ctx,t,wt,fam,h*0.15,w*0.78); ctx.fillText(t,cx,y+h*(L.grade?0.33:0.58)); }
+  if (L.grade){ ctx.fillStyle=c2; fit(ctx,L.grade,wt,fam,h*(L.cond?0.5:0.62),w*0.78); ctx.fillText(L.grade,cx,y+h*(L.cond?0.83:0.78)); }
+}
+function brandRow(ctx,tx,y,tw,H,P,col,skipSeal){ brandMark(ctx,tx,y,tw,H,col.brand,P.font.brand[0],P.font.brand[1],skipSeal); }
+const cleanInitials = v => (v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4);
+const SEAL_PATH = "M100.0 14.0 Q118.1 -2.4 129.4 19.2 Q152.0 9.9 155.3 34.1 Q179.7 33.2 174.5 57.0 Q197.7 64.4 184.7 85.1 Q204.0 100.0 184.7 114.9 Q197.7 135.6 174.5 143.0 Q179.7 166.8 155.3 165.9 Q152.0 190.1 129.4 180.8 Q118.1 202.4 100.0 186.0 Q81.9 202.4 70.6 180.8 Q48.0 190.1 44.7 165.9 Q20.3 166.8 25.5 143.0 Q2.3 135.6 15.3 114.9 Q-4.0 100.0 15.3 85.1 Q2.3 64.4 25.5 57.0 Q20.3 33.2 44.7 34.1 Q48.0 9.9 70.6 19.2 Q81.9 -2.4 100.0 14.0 Z";
+const SEAL_ORANGE = "#FF7A1A", SEAL_NAVY = "#1C2340";
+let sealPath2D = null;
+const logoKind = () => settings.logoKind || (settings.logo ? "image" : "none");
+// d = full width of the seal including its wavy edge
+// ---------- tamper seal spot (back of label) ----------
+let printing = false;
+const tamperMM = () => Math.max(5, parseFloat(settings.tamperMM) || 16.5);   // 0.65 in
+const tamperD = H => H * (tamperMM()/25.4) / settings.h;                      // label height H is settings.h inches
+function drawTamperGuide(ctx, cx, cy, d, H){
+  if (printing && !settings.tamperPrint) return;
+  ctx.save();
+  ctx.strokeStyle = printing ? "#b5b5b5" : "#8a8f99"; ctx.lineWidth = Math.max(1, H*0.012);
+  ctx.setLineDash([H*0.035, H*0.025]);
+  ctx.beginPath();
+  if (settings.tamperShape === "square") ctx.rect(cx-d/2, cy-d/2, d, d); else ctx.arc(cx, cy, d/2, 0, 7);
+  ctx.stroke(); ctx.setLineDash([]);
+  if (!printing){
+    ctx.fillStyle = "#8a8f99"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.font = `600 ${H*0.075}px Inter, sans-serif`; ctx.fillText("TAMPER SEAL", cx, cy - H*0.01);
+    ctx.font = `400 ${H*0.07}px Inter, sans-serif`; ctx.fillText(`${tamperMM()} mm`, cx, cy + H*0.08);
+  }
+  ctx.restore();
+}
+function drawSeal(ctx, cx, cy, d){
+  if (!sealPath2D) sealPath2D = new Path2D(SEAL_PATH);
+  const s = d/212;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-8*Math.PI/180); ctx.scale(s, s); ctx.translate(-100, -100);
+  ctx.fillStyle = SEAL_ORANGE; ctx.fill(sealPath2D);
+  ctx.fillStyle = SEAL_NAVY; ctx.beginPath(); ctx.arc(100,100,76,0,7); ctx.fill();
+  const ini = cleanInitials(settings.initials) || "FMQ";
+  let fs = 48; ctx.font = `700 ${fs}px Fredoka, Oswald, sans-serif`;
+  while (fs > 10 && ctx.measureText(ini).width > 118){ fs -= 1; ctx.font = `700 ${fs}px Fredoka, Oswald, sans-serif`; }
+  // center on the letters' visible shape (cap height, left to right ink) rather than font metrics
+  const m = ctx.measureText(ini);
+  const capH = ctx.measureText("FMH").actualBoundingBoxAscent;
+  ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.fillText(ini, 100 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft)/2, 100 + capH/2);
+  ctx.restore();
+}
+function sealSVG(px){
+  const ini = esc(cleanInitials(settings.initials) || "FMQ"), id = "ring" + Math.random().toString(36).slice(2,8);
+  const ring = esc(((settings.brand||"").toUpperCase().split(/\s+/).filter(Boolean).join(" • ")) + " •");
+  return `<svg viewBox="-6 -6 212 212" width="${px}" height="${px}" role="img" aria-label="${ini} seal"><g transform="rotate(-8 100 100)"><path d="${SEAL_PATH}" fill="${SEAL_ORANGE}"></path><circle cx="100" cy="100" r="76" fill="${SEAL_NAVY}"></circle><circle cx="100" cy="100" r="71" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 4" opacity=".6"></circle><path id="${id}" d="M100 100 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0" fill="none"></path><text font-family="'Bricolage Grotesque', Oswald, sans-serif" font-weight="700" font-size="12.5" fill="#fff"><textPath href="#${id}" textLength="345" lengthAdjust="spacing">${ring}</textPath></text><text x="100" y="113" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#fff">${ini}</text><path d="M90 123 L97 130 L111 116" fill="none" stroke="${SEAL_ORANGE}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>`;
+}
+function brandMark(ctx,tx,baseY,tw,H,color,fw,ff,skipSeal){
+  let bx = tx, bw = tw;
+  const bh = H*0.17, top = baseY - H*0.135;
+  ctx.textAlign = "left";
+  if (logoKind() === "seal"){
+    const d = H*0.18;
+    if (!skipSeal){ drawSeal(ctx, bx + d/2, top + bh/2, d);
+    ctx.textAlign = "left"; bx += d + H*0.045; bw -= d + H*0.045; }
+    const b = (settings.brand||"").toUpperCase();
+    if (b && bw > H*0.2){ ctx.fillStyle = color; fit(ctx,b,fw,ff,H*0.12,bw); ctx.fillText(b, bx, top+bh*0.79); }
+    return;
+  }
+  if (logoKind() === "image" && logoImg && logoImg.complete && logoImg.naturalWidth){
+    const lw = Math.min(tw*0.4, bh*logoImg.naturalWidth/logoImg.naturalHeight), lhh = lw*logoImg.naturalHeight/logoImg.naturalWidth;
+    ctx.drawImage(logoImg, bx, top+(bh-lhh)/2, lw, lhh); bx += lw+H*0.05; bw -= lw+H*0.05;
+  }
+  const ini = cleanInitials(settings.initials);
+  if (ini && bw > H*0.3){
+    ctx.font = `700 ${H*0.13}px Oswald, sans-serif`;
+    const iw = Math.min(bw*0.5, ctx.measureText(ini).width + H*0.11);
+    ctx.fillStyle = color; rr(ctx,bx,top,iw,bh,H*0.035); ctx.fill();
+    ctx.fillStyle = isLight(color) ? "#111" : "#fff"; ctx.textAlign = "center";
+    fit(ctx,ini,700,"Oswald, sans-serif",H*0.13,iw-H*0.06); ctx.fillText(ini, bx+iw/2, top+bh*0.79);
+    ctx.textAlign = "left"; bx += iw+H*0.05; bw -= iw+H*0.05;
+  }
+  const b = (settings.brand||"").toUpperCase();
+  if (b && bw > H*0.2){ ctx.fillStyle = color; fit(ctx,b,fw,ff,ini?H*0.105:H*0.13,bw); ctx.fillText(b, bx, top+bh*0.79); }
+}
+function drawFancy(ctx,x,y,W,H,L,side){
+  const P = PAINT[L.style], c = THEMES[L.type] || "#16161a", col = P.col(c);
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,W,H); ctx.clip();
+  ctx.textBaseline = "alphabetic";
+  P.bg(ctx,x,y,W,H,c,L);
+  P.frame(ctx,x,y,W,H,c);
+  const pad = H*0.11, ih = H-2*pad;
+  if (side === "front"){
+    let left = x + pad;
+    if (!qrOnBack()){
+      P.tile(ctx,left,y+pad,ih,c);
+      const q = ih*0.7; drawQR(ctx, qrText(L), left+(ih-q)/2, y+pad+ih*0.05, q);
+      ctx.fillStyle="#111"; ctx.textAlign="center"; fit(ctx,L.cert||"",700,"Oswald, sans-serif",ih*0.14,ih*0.86); ctx.fillText(L.cert||"", left+ih/2, y+pad+ih*0.93);
+      left += ih + pad*0.8;
+    }
+    const gw = (L.grade||L.cond) ? ih*1.02 : 0, gx = x+W-pad-gw;
+    const pw = (gw ? gx-pad*0.7 : x+W-pad) - left;
+    P.panel(ctx,left,y+pad,pw,ih,c);
+    if (gw) P.grade(ctx,gx,y+pad,gw,ih,c,L);
+    const tx = left + H*0.07, tw = pw - H*0.14;
+    ctx.textAlign = "left";
+    brandRow(ctx,tx,y+pad+ih*0.25,tw,H,P,col);   // seal sits the same distance from the panel's top and left edges
+    const t0 = y + pad;
+    cardText(ctx, L, tx, tw, H,
+      makerText(L) ? {maker:t0+ih*0.41, name:t0+ih*0.63, set:t0+ih*0.80, v:t0+ih*0.95, nameSize:H*0.17*(P.nameScale||1)} : {name:t0+ih*0.53, set:t0+ih*0.75, v:t0+ih*0.95, nameSize:H*0.2*(P.nameScale||1)},
+      {maker:[700,P.font.set[1],col.set], name:[P.font.name[0],P.font.name[1],col.name], set:[P.font.set[0],P.font.set[1],col.set], v:[P.font.det[0],P.font.det[1],col.det]});
+  } else {
+    P.tile(ctx,x+pad,y+pad,ih,c);
+    const q = ih*0.86; drawQR(ctx, qrText(L), x+pad+(ih-q)/2, y+pad+(ih-q)/2, q);
+    const left = x+pad+ih+pad*0.8, pw = x+W-pad-left;
+    P.panel(ctx,left,y+pad,pw,ih,c);
+    const tx = left + H*0.07; let tw = pw - H*0.14;
+    { const d = tamperD(H); drawTamperGuide(ctx, x + W - H*0.09 - d/2, y + H/2, d, H); tw = (x + W - H*0.09 - d) - H*0.07 - tx; ctx.textAlign = "left"; }
+    ctx.textAlign = "left";
+    brandRow(ctx,tx,y+pad+ih*0.24,tw,H,P,col,true);
+    ctx.fillStyle=col.label; fit(ctx,"CERT NUMBER",600,"Inter, sans-serif",H*0.085,tw); ctx.fillText("CERT NUMBER",tx,y+pad+ih*0.45);
+    ctx.fillStyle=col.cert; fit(ctx,L.cert||"",P.font.cert[0],P.font.cert[1],H*0.24,tw); ctx.fillText(L.cert||"",tx,y+pad+ih*0.75);
+    ctx.fillStyle=col.det; fit(ctx,"Scan to view card details",400,"Inter, sans-serif",H*0.085,tw); ctx.fillText("Scan to view card details",tx,y+pad+ih*0.95);
+  }
+  ctx.restore();
+}
+// ALL CAPS is applied when shown, so turning it off restores what was typed
+const capsOn = () => settings.caps !== false;
+const shown = L => capsOn() ? Object.assign({}, L, ["name","set","maker","var"].reduce((o,k)=>(o[k]=(L[k]||"").toUpperCase(),o),{})) : L;
+function drawLabel(ctx,x,y,W,H,L){ L = shown(L); (PAINT[L.style] ? drawFancy(ctx,x,y,W,H,L,"front") : drawClassicFront(ctx,x,y,W,H,L)); }
+// back of every label: plain white with only the QR code, the cert number and the tamper seal spot
+function drawBack(ctx,x,y,W,H,L){
+  ctx.save();
+  ctx.fillStyle = "#fff"; ctx.fillRect(x,y,W,H);
+  const q = H*0.74, qx = x+H*0.13, qy = y+(H-q)/2;
+  drawQR(ctx, qrText(L), qx, qy, q);
+  const d = tamperD(H), tcx = x+W-H*0.09-d/2;
+  drawTamperGuide(ctx, tcx, y+H/2, d, H);
+  const tx = qx+q+H*0.12, tw = (tcx-d/2)-H*0.12-tx;
+  fit(ctx, L.cert||"", 700, "Oswald, sans-serif", H*0.3, tw);
+  centerStack(ctx, [{t:L.cert||"", font:ctx.font, color:"#111"}], tx+tw/2, y+H/2, 0);
+  ctx.restore();
+}
+function renderTo(canvas, L, ppi, side){
+  canvas.width = Math.round(settings.w*ppi); canvas.height = Math.round(settings.h*ppi);
+  const ctx = canvas.getContext("2d");
+  (side==="back" ? drawBack : drawLabel)(ctx, 0, 0, canvas.width, canvas.height, L);
+  if (onFoil() && side !== "back") foilSim(ctx, canvas.width, canvas.height);
+}
+// preview only: toner sits on top of foil, so light areas take on the foil's shimmer
+function foilSim(ctx, W, H){
+  ctx.save();
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  ["#d9dde6","#f3c8e6","#c6e3f7","#e8f0c4","#f6d6b8","#cfc4f2","#d9dde6"].forEach((c,i,a)=>g.addColorStop(i/(a.length-1), c));
+  ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = 0.35; ctx.strokeStyle = "#fff";
+  for (let i=-H, k=0; i<W; i+=H*0.22, k++){ ctx.lineWidth = H*(k%2 ? 0.02 : 0.07); ctx.beginPath(); ctx.moveTo(i, H); ctx.lineTo(i+H*0.9, 0); ctx.stroke(); }
+  ctx.restore();
+}
+
+// ---------- form ----------
+function formData(){ const o={}; FIELDS.forEach(k=>o[k]=$("f_"+k).value.trim()); return o; }
+function setForm(L){ FIELDS.forEach(k=>$("f_"+k).value = L ? (L[k]||(k==="style"?"classic":"")) : (k==="type"?"Classic Black":k==="style"?(settings.lastStyle||"classic"):"")); }
+function updatePreview(){
+  const cv = $("pv"), dpr = window.devicePixelRatio || 1;
+  const L = formData(); L.cert = editing || fmtCert(nextFree());
+  const cssW = Math.min(settings.w*140, Math.max(200, cv.parentElement.clientWidth-28)) + "px";
+  renderTo(cv, L, 140*dpr); cv.style.width = cssW;
+  $("pvBackWrap").style.display = qrOnBack() ? "block" : "none";
+  if (qrOnBack()){ renderTo($("pvBack"), L, 140*dpr, "back"); $("pvBack").style.width = cssW; }
+  renderGallery(L);
+}
+function renderGallery(L){
+  const g = $("gallery"); if (!g) return;
+  if (!g.children.length){
+    Object.entries(STYLES).forEach(([k,v])=>{
+      const b = document.createElement("button"); b.dataset.style = k;
+      const t = document.createElement("span"); t.className = "gname"; t.textContent = v;
+      const f = document.createElement("span"); f.className = "gfit";
+      b.append(document.createElement("canvas"), t, f);
+      b.onclick = ()=>{ $("f_style").value = k; settings.lastStyle = k; persistSettings(); updatePreview(); };
+      g.appendChild(b);
+    });
+  }
+  const dpr = window.devicePixelRatio || 1;
+  [...g.children].forEach(b=>{ renderTo(b.firstChild, Object.assign({}, L, {style:b.dataset.style}), 75*dpr); b.classList.toggle("on", (L.style||"classic")===b.dataset.style);
+    const f = b.querySelector(".gfit"); f.textContent = onFoil() ? FOIL_FIT[b.dataset.style] : ""; f.dataset.fit = FOIL_FIT[b.dataset.style].split(" ")[0]; });
+}
+function nextFree(){ let n=Math.max(1,parseInt(settings.next)||1); while(labels.some(L=>L.cert===fmtCert(n))) n++; return n; }
+function resetForm(){
+  editing = null; setForm(null);
+  $("saveBtn").textContent = "Add label"; $("formTitle").textContent = "Add a card";
+  updatePreview();
+}
+function applySettingsToInputs(){
+  ["paper","brand","initials","prefix","next","qrBase"].forEach(k=>{ if (document.activeElement !== $(k)) $(k).value = settings[k] ?? ""; });
+  ["w","h"].forEach(k=>{ if (document.activeElement !== $(k)) $(k).value = Math.round(settings[k]*25.4*10)/10; });
+  $("qrSide").value = qrOnBack() ? "back" : "front";
+  $("printMode").value = settings.printMode === "duplex" ? "duplex" : "fold";
+  $("stock").value = onFoil() ? "foil" : "regular";
+  if (document.activeElement !== $("tamperMM")) $("tamperMM").value = tamperMM();
+  $("tamperShape").value = settings.tamperShape === "square" ? "square" : "circle";
+  $("tamperPrint").checked = !!settings.tamperPrint;
+  $("capsOn").checked = capsOn(); document.body.classList.toggle("caps", capsOn());
+  $("foilTips").classList.toggle("hidden", !onFoil());
+  $("qrSideWrap").style.display = onFoil() ? "none" : "block";
+  $("printModeWrap").style.display = (qrOnBack() && !onFoil()) ? "block" : "none";
+  $("foldStep").style.display = qrOnBack() ? "" : "none";
+  $("modeNote").textContent = onFoil()
+    ? "On foil, labels print double-sided: the fronts sheet goes on the foil side, then put the same sheet back in flipped over and print the backs sheet on the plain side."
+    : !qrOnBack() ? "" : settings.printMode === "duplex"
+    ? "Prints a page of fronts, then a page of backs to print on the reverse side. Home printers can shift a millimeter or two, so test one sheet first."
+    : "Each label prints as a strip with the front on top and the back below. Fold along the marks so the back is behind the front. Use thin paper so the folded label still fits in the case.";
+  $("certPreview").textContent = "Next cert number: " + fmtCert(nextFree());
+  $("logoKind").value = logoKind();
+  $("logoUploadRow").style.display = logoKind() === "image" ? "flex" : "none";
+  if (settings.logo){ $("logoPrev").src = settings.logo; $("logoPrev").classList.remove("hidden"); $("logoRemove").classList.remove("hidden"); }
+  else { $("logoPrev").classList.add("hidden"); $("logoRemove").classList.add("hidden"); }
+}
+function setLogo(src){
+  if (!src){ logoImg = null; renderAll(); return; }
+  const im = new Image(); im.onload = ()=>{ logoImg = im; renderAll(); }; im.src = src;
+}
+
+// ---------- list ----------
+function renderList(){
+  const list = $("list"); list.innerHTML = "";
+  $("count").textContent = labels.length ? `(${labels.length})` : "";
+  if (!labels.length){ list.innerHTML = `<p class="empty">${canWrite ? "No labels yet. Add a card above." : "No cards yet."}</p>`; return; }
+  labels.forEach(L=>{
+    const d = document.createElement("div"); d.className = "item";
+    const cv = document.createElement("div"); cv.className = "faces";
+    const f = document.createElement("canvas"); renderTo(f, L, 120*(window.devicePixelRatio||1)); cv.appendChild(f);
+    if (qrOnBack() && !PUBLIC){ const bk = document.createElement("canvas"); renderTo(bk, L, 120*(window.devicePixelRatio||1), "back"); cv.appendChild(bk); }
+    const btns = document.createElement("div"); btns.className = "btns";
+    const a = document.createElement("a"); a.href = "#"+L.cert; a.className = "btn small ghost"; a.textContent = "Cert page"; btns.appendChild(a);
+    const mk = (t,cls,fn)=>{ const bt=document.createElement("button"); bt.textContent=t; bt.className="small ghost "+(cls||""); bt.onclick=fn; btns.appendChild(bt); };
+    if (canWrite){
+      mk("Edit","",()=>{ editing=L.cert; setForm(L); $("saveBtn").textContent="Update "+L.cert; $("formTitle").textContent="Edit "+L.cert; updatePreview(); $("formTitle").scrollIntoView({behavior:"smooth"}); });
+      mk("Copy","",()=>{ const n=Object.assign({},L,{cert:takeCert(),created:Date.now()}); putLabel(n); persistSettings(); });
+      mk("Delete","danger",()=>{ if (bt_confirm(d, L)) return; });
+    }
+    d.append(cv, btns); list.appendChild(d);
+  });
+}
+// two-tap delete (no confirm() in this frame)
+function bt_confirm(row, L){
+  const b = [...row.querySelectorAll("button")].find(x=>x.textContent==="Delete"||x.textContent==="Tap again to delete");
+  if (b.textContent === "Delete"){ b.textContent = "Tap again to delete"; setTimeout(()=>{ if (b.isConnected) b.textContent="Delete"; }, 3000); return true; }
+  removeLabel(L.cert); return false;
+}
+function renderAll(){ applySettingsToInputs(); updatePreview(); renderList(); route(); }
+
+// ---------- data writes ----------
+async function putLabel(L){
+  const i = labels.findIndex(x=>x.cert===L.cert);
+  if (i>=0) labels[i]=L; else labels.push(L);
+  labels.sort((a,b)=>(a.created||0)-(b.created||0));
+  saveCache(); renderAll();
+  if (db && canWrite){
+    try{ await db.collection("labels").doc(L.cert).set(L); }
+    catch(e){ setStatus(e && e.code==="quota_exceeded" ? "Storage is full. Delete some labels to add more." : "Couldn't save to your online collection. Saved on this device."); }
+  }
+}
+async function removeLabel(cert){
+  labels = labels.filter(L=>L.cert!==cert);
+  if (editing===cert) resetForm();
+  saveCache(); renderAll();
+  if (db && canWrite){ try{ await db.collection("labels").doc(cert).delete(); }catch(e){ setStatus("Couldn't delete online. Try again."); } }
+}
+let settingsTimer = null, settingsWriting = false, settingsDirty = false;
+function persistSettings(){
+  saveCache(); applySettingsToInputs();
+  if (!(db && canWrite)) return;
+  clearTimeout(settingsTimer);
+  settingsTimer = setTimeout(writeSettings, 700);
+}
+async function writeSettings(){
+  if (settingsWriting){ settingsDirty = true; return; }
+  settingsWriting = true;
+  try{ await db.doc("config/settings").set(Object.assign({}, settings)); }catch(e){ setStatus("Couldn't save settings online."); }
+  settingsWriting = false;
+  if (settingsDirty){ settingsDirty = false; writeSettings(); }
+}
+function setStatus(t){ $("status").textContent = t; }
+
+// ---------- cert page ----------
+const esc = s => String(s??"").replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const isCert = /^[A-Za-z0-9]+-\d+$/.test(h);
+  $("certView").style.display = isCert ? "block" : "none";
+  $("makerView").style.display = isCert ? "none" : "block";
+  if (!isCert) return;
+  const found = labels.find(x=>x.cert.toUpperCase()===h.toUpperCase());
+  const L = found && shown(found);
+  const body = $("certBody");
+  if (!L){
+    body.innerHTML = (db && !dbLabelsLoaded) || dbPending
+      ? `<p>Looking up <b>${esc(h)}</b>…</p>`
+      : `<h2>Cert not found</h2><p>No card with cert number <b>${esc(h)}</b> is in this collection.</p>`;
+    return;
+  }
+  const c = THEMES[L.type] || "#16161a", onC = isLight(c) ? "#16161a" : "#fff";
+  const rows = [["Card",L.name],["Set",L.set],["Card #",L.num],["Maker",makerText(L)],["Variant / rarity",L.var],["Notes",L.notes],
+    ["Added", L.created ? new Date(L.created).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}) : ""]]
+    .filter(r=>r[1]).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1]).replace(/\n/g,"<br>")}</td></tr>`).join("");
+  body.innerHTML = `
+    <div class="certHead">${logoKind()==="seal" ? sealSVG(76) : (logoKind()==="image" && settings.logo ? `<img src="${esc(settings.logo)}" alt="">` : "")}${logoKind()!=="seal" && cleanInitials(settings.initials)?`<span class="ini" style="background:${c};color:${onC}">${esc(cleanInitials(settings.initials))}</span>`:""}<div class="b">${esc(settings.brand||"")}</div></div>
+    <span class="verified" style="background:${c};color:${onC}">✓ ${cleanInitials(settings.initials) ? esc(cleanInitials(settings.initials))+" cert verified" : "In this collection"}</span>
+    <div class="certNo">CERT #${esc(L.cert)}</div>
+    ${(L.grade||L.cond)?`<div class="gradeBig" style="background:${c};color:${onC}"><div class="g">${esc(L.grade||"")}</div><div class="c">${esc(L.cond||"")}</div></div>`:""}
+    <div class="preview"><canvas id="certCanvas"></canvas>${qrOnBack() && !PUBLIC ?'<div style="height:10px"></div><canvas id="certCanvasBack"></canvas>':''}</div>
+    <table class="stats">${rows}</table>
+    <p class="note">Grade assigned by ${esc(settings.brand||"the collection owner")}${cleanInitials(settings.initials)?" ("+esc(cleanInitials(settings.initials))+")":""}.</p>`;
+  document.title = `${cleanInitials(settings.initials)||"Cert"} ${L.cert}`;
+  const cw = Math.min(settings.w*160, body.clientWidth-60) + "px";
+  const cv = $("certCanvas"); renderTo(cv, L, 160*(window.devicePixelRatio||1)); cv.style.width = cw;
+  const cb = $("certCanvasBack"); if (cb){ renderTo(cb, L, 160*(window.devicePixelRatio||1), "back"); cb.style.width = cw; }
+}
+
+// ---------- print sheets ----------
+function newPage(pw, ph, DPI){
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(pw*DPI); cv.height = Math.round(ph*DPI);
+  const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+  return [cv, ctx];
+}
+function footer(ctx, pw, ph, ryIn, x0, DPI, text){
+  const ry = ryIn*DPI, rx = x0*DPI;
+  const mm = DPI/25.4, len = 50*mm;
+  ctx.fillStyle = "#fff"; ctx.fillRect(rx - 12, ry - 32, len + 24, 64);
+  ctx.strokeStyle = "#000"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(rx,ry); ctx.lineTo(rx+len,ry);
+  for (let t=0;t<=10;t++){ const tx=rx+t*5*mm, tk = t%2 ? 12 : 24; ctx.moveTo(tx,ry-tk); ctx.lineTo(tx,ry+tk); }
+  ctx.stroke();
+  ctx.font = "400 30px Inter, sans-serif"; ctx.textAlign = "left";
+  ctx.fillStyle = "#fff"; ctx.fillRect(rx + len + 18, ry - 26, ctx.measureText(text).width + 24, 46);
+  ctx.fillStyle = "#555";
+  ctx.fillText(text, rx+len+30, ry+10);
+}
+// ---------- exact-size output ----------
+// Builds a PDF whose pages are exactly the paper size, so it prints at true size at "Actual size / 100%".
+function b64ToBytes(b64){ const s = atob(b64), u = new Uint8Array(s.length); for (let i=0;i<s.length;i++) u[i] = s.charCodeAt(i); return u; }
+function buildPDF(sheets){
+  const enc = new TextEncoder(), parts = [], offsets = [];
+  let len = 0;
+  const push = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offsets[n] = len; push(`${n} 0 obj\n`); body(); push(`\nendobj\n`); };
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  const n = sheets.length, kids = [];
+  for (let i=0;i<n;i++) kids.push(`${3+i*3} 0 R`);
+  obj(1, () => push(`<< /Type /Catalog /Pages 2 0 R >>`));
+  obj(2, () => push(`<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${n} >>`));
+  sheets.forEach((sh, i) => {
+    const pn = 3+i*3, cn = pn+1, im = pn+2;
+    const Wpt = +(sh.pw*72).toFixed(2), Hpt = +(sh.ph*72).toFixed(2);
+    const jpg = b64ToBytes(sh.cv.toDataURL("image/jpeg", 0.95).split(",")[1]);
+    const content = `q ${Wpt} 0 0 ${Hpt} 0 0 cm /Im0 Do Q`;
+    obj(pn, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${Wpt} ${Hpt}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${cn} 0 R >>`));
+    obj(cn, () => { push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`); });
+    obj(im, () => { push(`<< /Type /XObject /Subtype /Image /Width ${sh.cv.width} /Height ${sh.cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); push(jpg); push(`\nendstream`); });
+  });
+  const total = 3 + n*3, xref = len;
+  let x = `xref\n0 ${total}\n0000000000 65535 f \n`;
+  for (let i=1;i<total;i++) x += String(offsets[i]).padStart(10,"0") + " 00000 n \n";
+  push(x + `trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, {type: "application/pdf"});
+}
+// Marks a PNG as 300 dpi so photo apps that honor it print it at true size.
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n=0;n<256;n++){ let c=n; for (let k=0;k<8;k++) c = c&1 ? 0xEDB88320 ^ (c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(u){ let c = 0xFFFFFFFF; for (let i=0;i<u.length;i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+async function pngAt300(blob){
+  const src = new Uint8Array(await blob.arrayBuffer()), ppm = Math.round(300/0.0254);
+  const chunk = new Uint8Array(21), dv = new DataView(chunk.buffer);
+  dv.setUint32(0, 9); chunk.set([0x70,0x48,0x59,0x73], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); chunk[16] = 1;
+  dv.setUint32(17, crc32(chunk.subarray(4, 17)));
+  const out = new Uint8Array(src.length + 21);
+  out.set(src.subarray(0, 33)); out.set(chunk, 33); out.set(src.subarray(33), 54);   // right after the IHDR chunk
+  return new Blob([out], {type: "image/png"});
+}
+
+let sheetList = [];
+function addSheet(out, cv, title, fname){
+  sheetList.push({cv, pw: cv.width/300, ph: cv.height/300});
+  const wrap = document.createElement("div");
+  const h = document.createElement("p"); h.className = "note"; h.innerHTML = "<b>"+title+"</b>"; wrap.appendChild(h);
+  const img = new Image(); img.src = cv.toDataURL("image/png"); img.alt = title; img.style.marginTop = "4px";
+  wrap.appendChild(img);
+  if (downloads){
+    const r = document.createElement("div"); r.className = "row";
+    const b = document.createElement("button"); b.className = "small"; b.textContent = "Download";
+    const msg = document.createElement("span"); msg.className = "note";
+    b.textContent = "Download image";
+    b.onclick = ()=> cv.toBlob(async blob=>{
+      try{ await downloads.save({filename: fname, data: await pngAt300(blob)}); msg.textContent = ""; }
+      catch(e){ msg.textContent = "Download didn't go through. You can long-press or right-click the sheet to save it."; }
+    }, "image/png");
+    r.append(b, msg); wrap.appendChild(r);
+  }
+  out.appendChild(wrap);
+}
+// inches as a fraction to the nearest 1/16, e.g. 2.75 -> 2¾"
+function inch(v){
+  // exact to 1/16" when possible, otherwise the nearest 1/32" marked with ≈
+  let D = 16, n = Math.round(v*16), approx = "";
+  if (Math.abs(v*16 - n) > 0.02){ D = 32; n = Math.round(v*32); approx = "≈"; }
+  const whole = Math.floor(n/D); let num = n % D, den = D;
+  while (num && num % 2 === 0){ num /= 2; den /= 2; }
+  const glyph = {"1/2":"½","1/4":"¼","3/4":"¾","1/8":"⅛","3/8":"⅜","5/8":"⅝","7/8":"⅞"}[`${num}/${den}`];
+  const f = num ? (glyph || ` ${num}/${den}`) : "";
+  return approx + (whole ? whole : (num ? "" : "0")) + f + '"';
+}
+function makeSheets(){ printing = true; try { makeSheetsInner(); } finally { printing = false; } }
+function makeSheetsInner(){
+  const out = $("sheets"); out.innerHTML = ""; sheetList = [];
+  if (!labels.length){ out.innerHTML = '<p class="empty">Add at least one label first.</p>'; return; }
+  const DPI = 300;
+  const pdfRow = document.createElement("div"); pdfRow.className = "row"; pdfRow.style.marginTop = "0";
+  if (downloads){
+    const pb = document.createElement("button"); pb.textContent = "Download PDF (prints at exact size)";
+    const pm = document.createElement("span"); pm.className = "note";
+    pb.onclick = async ()=>{ pm.textContent = "Building PDF…";
+      try{ await downloads.save({filename: "fmq-slab-labels.pdf", data: buildPDF(sheetList)}); pm.textContent = ""; }
+      catch(e){ pm.textContent = "Download didn't go through. Try again."; } };
+    pdfRow.append(pb, pm);
+  } else {
+    pdfRow.innerHTML = '<span class="note">PDF download isn\'t available in this view. Open the label maker from its own page to get the PDF.</span>';
+  }
+  out.appendChild(pdfRow);
+  const [pw, ph] = settings.paper === "a4" ? [8.27, 11.69] : [8.5, 11];
+  // even inch grid, centered, so every cut sits at the same distance from either edge of the sheet
+  const minX = 0.2, minY = 0.45, w = +settings.w, h = +settings.h;
+  // spacing is chosen so each label starts on a 1/8" mark (pitch = label + gap is a whole number of 1/8")
+  const pitch8 = size => Math.ceil((size + 0.18)*8 - 1e-9)/8;
+  const W = w*DPI, H = h*DPI;
+  const fold = qrOnBack() && printModeEff() !== "duplex";
+  const duplex = qrOnBack() && printModeEff() === "duplex";
+  const cellH = fold ? 2*h : h;
+  const gapX = pitch8(w) - w, gapY = pitch8(cellH) - cellH, gap = gapX;
+  const cols = Math.max(1, Math.floor((pw - 2*minX + gap + 1e-9) / (w + gap)));
+  const rows = Math.max(1, Math.floor((ph - 2*minY + gapY + 1e-9) / (cellH + gapY)));
+  // grid starts on a 1/8" mark; with the paper's sides also on 1/8" marks, every cut lands on one from any edge
+  const gridW = cols*w + (cols-1)*gap, gridH = rows*cellH + (rows-1)*gapY;
+  const snap8 = v => Math.floor(v*8 + 1e-9)/8;
+  const per = cols*rows, x0 = snap8((pw - gridW)/2), y0 = snap8((ph - gridH)/2);
+  const xCuts = [], yCuts = [];
+  for (let c=0;c<cols;c++){ xCuts.push(x0 + c*(w+gap), x0 + c*(w+gap) + w); }
+  for (let r=0;r<rows;r++){ yCuts.push(y0 + r*(cellH+gapY), y0 + r*(cellH+gapY) + cellH); }
+  // small black cut marks in the page margins, lined up with every cut
+  const cutMarks = (ctx) => { ctx.save(); ctx.strokeStyle = "#000"; ctx.lineWidth = 2; ctx.setLineDash([]);
+    const gx1 = x0, gx2 = x0 + gridW, gy1 = y0, gy2 = y0 + gridH, near = 0.07, far = Math.min(0.22, x0 - 0.04), farY = Math.min(0.3, y0 - 0.06);
+    xCuts.forEach(xc => { line(ctx, xc*DPI, (gy1-near)*DPI, xc*DPI, (gy1-near-farY+near)*DPI); line(ctx, xc*DPI, (gy2+near)*DPI, xc*DPI, (gy2+Math.min(farY, 0.17))*DPI); });
+    yCuts.forEach(yc => { line(ctx, (gx1-near)*DPI, yc*DPI, (gx1-far)*DPI, yc*DPI); line(ctx, (gx2+near)*DPI, yc*DPI, (gx2+far)*DPI, yc*DPI); });
+    ctx.restore(); };
+  const pages = Math.ceil(labels.length / per);
+  const info = document.createElement("p"); info.className = "note";
+  info.textContent = `${labels.length} label${labels.length>1?"s":""} • ${per} per page • ${pages*(duplex?2:1)} sheet${pages*(duplex?2:1)>1?"s":""} to print`;
+  out.appendChild(info);
+  const cg = document.createElement("div"); cg.className = "howto"; cg.style.marginTop = "10px";
+  const list = a => [...new Set(a.map(inch))].join(", ");
+  const fromL = list(xCuts), fromR = list(xCuts.map(v => pw - v).reverse()), fromT = list(yCuts), fromB = list(yCuts.map(v => ph - v).reverse());
+  const exact = [...xCuts, ...yCuts].every(v => Math.abs(v*8 - Math.round(v*8)) < 0.01);
+  cg.innerHTML = `<b>Paper cutter guide</b>
+    <p style="margin:6px 0 2px"><b>Long cuts, top to bottom:</b> ${fromL === fromR ? `${fromL} from the left or right edge` : `${fromL} from the left edge, or ${fromR} from the right edge`}.</p>
+    <p style="margin:2px 0"><b>Cuts across${fold ? " (around each fold-over strip)" : ""}:</b> ${fromT === fromB ? `${fromT} from the top or bottom edge` : `${fromT} from the top edge, or ${fromB} from the bottom edge`}.</p>
+    ${exact ? "" : `<p class="note" style="margin:6px 0 0">Each label starts on a ⅛" mark. Because the label size isn't a whole number of ⅛" steps, the other edge of each label falls between marks, so line the blade up with the printed dotted line for those cuts.</p>`}
+    <p class="note" style="margin:6px 0 0">Every cut line is printed as a dotted line that runs to the edge of the sheet, so you can line the blade up from any side. Make all the long cuts first, then cut each strip across.</p>`;
+  out.appendChild(cg);
+  const pos = (i, mirror) => {
+    const col = i%cols, row = Math.floor(i/cols);
+    const c = mirror ? cols-1-col : col;
+    return [(x0 + c*(w+gap))*DPI, (y0 + row*(cellH+gapY))*DPI];
+  };
+  // dotted cutting line around each front label (sheet is 300 dpi: dash ≈ 1 mm, gap ≈ 0.7 mm)
+  // dotted guide drawn 1.25 mm outside the label, so you can cut inside it and leave no dots on the label
+  const CUT_OFF = 1.25 * DPI / 25.4;
+  const outline = (ctx, cx, cy, ww, hh) => { ctx.save(); ctx.strokeStyle = "#777"; ctx.lineWidth = 2; ctx.setLineDash([12, 8]);
+    ctx.strokeRect(cx-CUT_OFF, cy-CUT_OFF, ww+2*CUT_OFF, hh+2*CUT_OFF); ctx.restore(); };
+  for (let p=0; p<pages; p++){
+    const items = labels.slice(p*per,(p+1)*per);
+    const [cv, ctx] = newPage(pw, ph, DPI);
+    // dotted cut lines on every label edge, running to the edges of the sheet; labels are drawn over them
+    ctx.save(); ctx.strokeStyle = "#8a8a8a"; ctx.lineWidth = 3; ctx.setLineDash([14, 10]);
+    xCuts.forEach(xc => line(ctx, xc*DPI, 0, xc*DPI, ph*DPI));
+    yCuts.forEach(yc => line(ctx, 0, yc*DPI, pw*DPI, yc*DPI));
+    ctx.restore();
+    items.forEach((L,i)=>{
+      const [cx, cy] = pos(i, false);
+      drawLabel(ctx, cx, cy, W, H, L);
+      if (fold){
+        // back goes below, upside down, so it reads correctly after folding behind
+        ctx.save(); ctx.translate(cx + W, cy + 2*H); ctx.rotate(Math.PI);
+        drawBack(ctx, 0, 0, W, H, L); ctx.restore();
+        // fold marks just outside the strip
+        ctx.strokeStyle = "#888"; ctx.lineWidth = 3; ctx.setLineDash([]);
+        const t = gap*DPI*0.45;
+        ctx.beginPath(); ctx.moveTo(cx - t, cy + H); ctx.lineTo(cx - 4, cy + H); ctx.moveTo(cx + W + 4, cy + H); ctx.lineTo(cx + W + t, cy + H); ctx.stroke();
+      }
+    });
+    const pageTxt = duplex ? `Fronts, sheet ${p+1} of ${pages}` : `Page ${p+1} of ${pages}`;
+    footer(ctx, pw, ph, ph - (ph - y0 - gridH)/2, x0, DPI, `This line should measure exactly 50 mm. Print at 100% / Actual size.   ${fold ? "Fold at the side marks.   " : ""}${pageTxt}`);
+    addSheet(out, cv, duplex ? `Sheet ${p+1}: fronts (print first)` : `Page ${p+1}`, duplex ? `slab-labels-${p+1}-front.png` : `slab-labels-page-${p+1}.png`);
+    if (duplex){
+      const [bcv, bctx] = newPage(pw, ph, DPI);
+      items.forEach((L,i)=>{ const [cx, cy] = pos(i, true); drawBack(bctx, cx, cy, W, H, L); });
+      footer(bctx, pw, ph, ph - (ph - y0 - gridH)/2, x0, DPI, `Backs, sheet ${p+1} of ${pages}. Print on the reverse of the fronts sheet.`);
+      addSheet(out, bcv, `Sheet ${p+1}: backs (print on the reverse)`, `slab-labels-${p+1}-back.png`);
+    }
+  }
+  out.scrollIntoView({behavior:"smooth"});
+}
+
+// ---------- CSV ----------
+function csv(){
+  const cols = ["cert","name","set","num","maker","year","var","cond","grade","notes"];
+  const q = v => `"${String(v??"").replace(/"/g,'""')}"`;
+  return [cols.join(","), ...labels.map(L=>cols.map(c=>q(L[c])).join(","))].join("\n");
+}
+$("csvBtn").onclick = async ()=>{
+  const text = csv();
+  try{ await navigator.clipboard.writeText(text); $("csvMsg").textContent = "Copied. Paste into a spreadsheet to keep a backup."; $("csvOut").classList.add("hidden"); }
+  catch(e){ $("csvOut").value = text; $("csvOut").classList.remove("hidden"); $("csvOut").select(); $("csvMsg").textContent = "Select all and copy the text below."; }
+};
+
+// ---------- wiring ----------
+Object.keys(THEMES).forEach(t=>{ const o=document.createElement("option"); o.value=o.textContent=t; $("f_type").appendChild(o); });
+Object.entries(STYLES).forEach(([k,v])=>{ const o=document.createElement("option"); o.value=k; o.textContent=v; $("f_style").appendChild(o); });
+$("f_style").addEventListener("change",()=>{ settings.lastStyle=$("f_style").value; persistSettings(); });
+// sizes are entered in mm and kept in inches internally
+["w","h"].forEach(k=>$(k).addEventListener("input",()=>{ const v=parseFloat($(k).value); const lo = k==="w" ? 25 : 8, hi = k==="w" ? 180 : 80; if (v>=lo && v<=hi){ settings[k]=v/25.4; persistSettings(); updatePreview(); renderList(); $("sheets").innerHTML=""; } }));
+$("paper").addEventListener("change",()=>{ settings.paper=$("paper").value; persistSettings(); });
+$("qrSide").addEventListener("change",()=>{ settings.qrSide=$("qrSide").value; persistSettings(); updatePreview(); renderList(); $("sheets").innerHTML=""; });
+$("tamperMM").addEventListener("input",()=>{ const v=parseFloat($("tamperMM").value); if (v>=5 && v<=25){ settings.tamperMM=v; persistSettings(); updatePreview(); renderList(); $("sheets").innerHTML=""; } });
+$("tamperShape").addEventListener("change",()=>{ settings.tamperShape=$("tamperShape").value; persistSettings(); updatePreview(); renderList(); $("sheets").innerHTML=""; });
+$("tamperPrint").addEventListener("change",()=>{ settings.tamperPrint=$("tamperPrint").checked; persistSettings(); $("sheets").innerHTML=""; });
+$("capsOn").addEventListener("change",()=>{ settings.caps=$("capsOn").checked; persistSettings(); renderAll(); $("sheets").innerHTML=""; });
+$("stock").addEventListener("change",()=>{ settings.stock=$("stock").value; persistSettings(); updatePreview(); renderList(); $("sheets").innerHTML=""; });
+$("printMode").addEventListener("change",()=>{ settings.printMode=$("printMode").value; persistSettings(); $("sheets").innerHTML=""; });
+$("brand").addEventListener("input",()=>{ settings.brand=$("brand").value; persistSettings(); updatePreview(); renderList(); });
+$("initials").addEventListener("input",()=>{
+  const old = cleanInitials(settings.initials), ini = cleanInitials($("initials").value);
+  settings.initials = ini;
+  if (!settings.prefix || settings.prefix === old || settings.prefix === "MC") settings.prefix = ini || "MC";
+  persistSettings(); updatePreview(); renderList();
+});
+$("prefix").addEventListener("input",()=>{ settings.prefix=cleanPrefix($("prefix").value); persistSettings(); updatePreview(); });
+$("next").addEventListener("input",()=>{ const v=parseInt($("next").value); if (v>0){ settings.next=v; persistSettings(); updatePreview(); } });
+$("qrBase").addEventListener("input",()=>{ settings.qrBase=$("qrBase").value.trim(); persistSettings(); updatePreview(); renderList(); });
+$("logoFile").addEventListener("change", e=>{
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{ const im = new Image(); im.onload = ()=>{
+    const s = Math.min(1, 360/im.width, 160/im.height);
+    const c = document.createElement("canvas"); c.width = Math.round(im.width*s); c.height = Math.round(im.height*s);
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    settings.logo = c.toDataURL("image/png"); settings.logoKind = "image"; setLogo(settings.logo); persistSettings(); renderAll();
+  }; im.src = r.result; };
+  r.readAsDataURL(f); e.target.value = "";
+});
+$("logoRemove").onclick = ()=>{ settings.logo = ""; setLogo(""); persistSettings(); };
+$("logoKind").addEventListener("change", ()=>{ settings.logoKind = $("logoKind").value; persistSettings(); renderAll(); });
+FIELDS.forEach(k=>$("f_"+k).addEventListener("input", updatePreview));
+$("saveBtn").onclick = ()=>{
+  const L = formData();
+  if (!L.name){ $("f_name").focus(); return; }
+  if (editing){ const old = labels.find(x=>x.cert===editing); L.cert = editing; L.created = old ? old.created : Date.now(); }
+  else { L.cert = takeCert(); L.created = Date.now(); persistSettings(); }
+  putLabel(L); resetForm();
+};
+$("clearBtn").onclick = resetForm;
+$("applyAllBtn").onclick = async ()=>{
+  const st = $("f_style").value, b = $("applyAllBtn");
+  if (b.dataset.armed !== "1"){ b.dataset.armed="1"; b.textContent = `Tap again: make all ${labels.length} labels ${STYLES[st]}`; setTimeout(()=>{ b.dataset.armed=""; b.textContent="Use this style on all labels"; },3500); return; }
+  b.dataset.armed=""; b.textContent="Use this style on all labels";
+  for (const L of labels.slice()){ if ((L.style||"classic") !== st) await putLabel(Object.assign({}, L, {style:st})); }
+};
+$("makeBtn").onclick = makeSheets;
+$("backLink").onclick = e=>{ e.preventDefault(); history.replaceState(null,"",location.pathname+location.search); route(); };
+window.addEventListener("hashchange", route);
+window.addEventListener("resize", ()=>{ updatePreview(); });
+
+// ---------- boot ----------
+let dbPending = true;
+if (PUBLIC){
+  settings = Object.assign({}, DEFAULT_SETTINGS, PUBLIC.settings || {});
+  labels = (PUBLIC.labels || []).slice().sort((a,b)=>(a.created||0)-(b.created||0));
+  canWrite = false; dbPending = false; dbLabelsLoaded = true;
+  ["editorOnly","printSec","advSec","listTools","status"].forEach(id=>$(id).classList.add("hidden"));
+  $("lookupSec").classList.remove("hidden");
+  $("listTitle").firstChild.textContent = "Cards ";
+  $("mainTitle").textContent = settings.brand || "Card registry";
+  $("mainSub").textContent = "Scan the QR code on the back of a label, or enter its cert number, to see the card's details.";
+  if (logoKind() === "seal"){ $("pubHead").innerHTML = sealSVG(84); $("pubHead").classList.remove("hidden"); }
+  document.title = (settings.brand || "Card registry") + " cert lookup";
+  $("lookupForm").addEventListener("submit", e => { e.preventDefault(); const v = $("lookupIn").value.trim().toUpperCase(); if (v) location.hash = v; });
+} else {
+loadCache();
+}
+if (!PUBLIC && !labels.length && !localStorage.getItem("slabLabelsSeen")){
+  labels.push({name:"Charizard ex",set:"Obsidian Flames",num:"223/197",year:"2023",var:"Special Illustration Rare",cond:"Near Mint",grade:"9",type:"Fire Red",notes:"",cert:takeCert(),created:Date.now()});
+}
+try{ localStorage.setItem("slabLabelsSeen","1"); }catch(e){}
+setLogo(settings.logo);
+resetForm(); renderAll();
+Promise.all(["700 20px Oswald","800 20px Inter","700 20px Inter","600 20px Inter","400 20px Inter","400 20px Bangers","400 20px 'Alfa Slab One'","700 20px Fredoka","700 20px 'Bricolage Grotesque'","400 20px 'Press Start 2P'","700 20px 'Playfair Display'","700 20px Cinzel"].map(f=>document.fonts.load(f))).catch(()=>{}).then(renderAll);
+
+(async ()=>{
+  if (PUBLIC) return;
+  const cl = window.claude;
+  if (!cl || !cl.use){ dbPending = false; setStatus("Saved on this device only."); route(); return; }
+  cl.use("downloads").then(d=>{ if (d){ downloads = d; /* PDF download is offered when downloads are available */ } }).catch(()=>{});
+  try{
+    const u = await cl.use("user");
+    if (u && u.canEdit){ const ok = await u.canEdit(); if (ok === false) canWrite = false; }
+  }catch(e){}
+  try{ db = await cl.use("db"); }catch(e){ db = null; }
+  dbPending = false;
+  if (!canWrite){
+    ["editorOnly","printSec","advSec","listTools"].forEach(id=>$(id).classList.add("hidden"));
+    $("listTitle").firstChild.textContent = "Cards ";
+    $("backLink").textContent = "← All cards";
+  }
+  if (!db){ setStatus(canWrite ? "Saved on this device only." : "Sign in to Claude to see this collection."); route(); return; }
+
+  const localLabels = labels.slice(), localSettings = Object.assign({}, settings);
+  const timer = setTimeout(()=>{ setStatus("Can't reach your online collection yet. Showing what's saved on this device."); if (!dbLabelsLoaded){ dbLabelsLoaded = true; route(); } }, 10000);
+
+  let settingsReadyResolve; const settingsReady = new Promise(r=>{ settingsReadyResolve = r; setTimeout(r, 8000); });
+  db.doc("config/settings").onSnapshot(s=>{
+    if (s.exists){ const d = s.data(); Object.assign(settings, d); setLogo(settings.logo); saveCache(); renderAll(); }
+    else if (!s.metadata.fromCache && canWrite && !dbSettingsSeen){ db.doc("config/settings").set(localSettings).catch(()=>{}); }
+    if (!s.metadata.fromCache){ dbSettingsSeen = true; settingsReadyResolve(); }
+  }, ()=>{});
+
+  db.collection("labels").orderBy("created").onSnapshot(async q=>{
+    const remote = q.docs.map(d=>d.data());
+    if (!q.metadata.fromCache && !dbLabelsLoaded){
+      dbLabelsLoaded = true; clearTimeout(timer);
+      setStatus(canWrite ? "Saved to your online collection. Friends you share this page with can scan your labels." : "");
+      // first sync: move labels that only exist on this device into the online collection
+      if (canWrite){ await settingsReady; }
+      if (canWrite && !settings.synced){
+        settings.synced = true; persistSettings();
+        const missing = localLabels.filter(L=>!remote.some(r=>r.cert===L.cert));
+        for (const L of missing){ try{ await db.collection("labels").doc(L.cert).set(L); }catch(e){} }
+        if (missing.length) return; // snapshot will fire again with them
+      }
+    }
+    if (q.metadata.fromCache && !remote.length) return;
+    labels = remote.slice(); saveCache(); renderAll();
+  }, e=>{ clearTimeout(timer); dbLabelsLoaded = true; setStatus("Couldn't load your online collection. Showing what's saved on this device."); route(); });
+})();
+</script>
+</body>
+</html>
