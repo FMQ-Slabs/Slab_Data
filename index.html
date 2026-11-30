@@ -203,7 +203,7 @@
   </div>
 </main>
 
-<script>window.FMQ_PUBLIC = {"settings": {"brand": "Facts Meet Quality", "caps": true, "h": 0.8267716535433072, "initials": "FMQ", "logo": "", "logoKind": "seal", "prefix": "FMQ", "qrSide": "back", "stock": "regular", "w": 2.744094488188977, "qrBase": "https://fmq-slabs.github.io/Slab_Data/#"}, "labels": [{"cert": "FMQ-000001", "cond": "Near Mint", "created": 1793592186813, "grade": "9", "maker": "Pokémon", "name": "Charizard ex", "notes": "", "num": "223/197", "set": "Obsidian Flames", "style": "mosaic", "type": "Fire Red", "var": "Special Illustration Rare", "year": "2023"}, {"cert": "FMQ-000002", "cond": "NEAR MINT", "created": 1793648257906, "grade": "9", "maker": "Pokémon", "name": "PSYDUCK", "notes": "", "num": "039/217", "set": "ASCENDED HEROES EN", "style": "classic", "type": "Water Blue", "var": "POKE BALL REVERSE HOLO", "year": "2026"}, {"cert": "FMQ-000003", "cond": "", "created": 1793650402347, "grade": "9", "maker": "UNIversus", "name": "felicia", "notes": "", "num": "55/144", "set": "Darkstalkers: Warriors of the Night", "style": "pop", "type": "Classic Black", "var": "StaRter Exclusive", "year": "2014"}, {"cert": "FMQ-000004", "cond": "Near Mint", "created": 1794928096308, "grade": "9", "maker": "Pokémon", "name": "slowpoke", "notes": "", "num": "018/131", "set": "prismatic evolutions", "style": "holo", "type": "Classic Black", "var": "REVERSE HOLO", "year": "2025"}, {"cert": "FMQ-000005", "cond": "Mint", "created": 1795210226030, "grade": "9", "maker": "Pokémon", "name": "Vulpix", "notes": "", "num": "91/105", "set": "NEO Destiny", "style": "retro", "type": "Classic Black", "var": "french", "year": "2002"}]};</script>
+<script>window.FMQ_PUBLIC = {"settings": {"brand": "Facts Meet Quality", "caps": true, "h": 0.8464566929133859, "initials": "FMQ", "logo": "", "logoKind": "seal", "prefix": "FMQ", "qrSide": "back", "stock": "regular", "w": 2.744094488188977, "qrBase": "https://fmq-slabs.github.io/Slab_Data/#"}, "labels": [{"cert": "FMQ-000001", "cond": "Near Mint", "created": 1793592186813, "grade": "9", "maker": "Pokémon", "name": "Charizard ex", "notes": "", "num": "223/197", "set": "Obsidian Flames", "style": "mosaic", "type": "Fire Red", "var": "Special Illustration Rare", "year": "2023"}, {"cert": "FMQ-000002", "cond": "NEAR MINT", "created": 1793648257906, "grade": "9", "maker": "Pokémon", "name": "PSYDUCK", "notes": "", "num": "039/217", "set": "ASCENDED HEROES EN", "style": "classic", "type": "Water Blue", "var": "POKE BALL REVERSE HOLO", "year": "2026"}, {"cert": "FMQ-000003", "cond": "", "created": 1793650402347, "grade": "9", "maker": "UNIversus", "name": "felicia", "notes": "", "num": "55/144", "set": "Darkstalkers: Warriors of the Night", "style": "pop", "type": "Classic Black", "var": "StaRter Exclusive", "year": "2014"}, {"cert": "FMQ-000004", "cond": "Near Mint", "created": 1794928096308, "grade": "9", "maker": "Pokémon", "name": "slowpoke", "notes": "", "num": "018/131", "set": "prismatic evolutions", "style": "holo", "type": "Classic Black", "var": "REVERSE HOLO", "year": "2025"}, {"cert": "FMQ-000005", "cond": "Mint", "created": 1795210226030, "grade": "9", "maker": "Pokémon", "name": "Vulpix", "notes": "", "num": "91/105", "set": "NEO Destiny", "style": "retro", "type": "Classic Black", "var": "french", "year": "2002"}]};</script>
 <script>
 /* QR encoder: Kazuhiko Arase (MIT), via qrcode-terminal (Apache-2.0) */
 var QRCodeLib=(function(){var M={};function R(n){n=n.replace('./','');if(!M[n].done){M[n].done=1;var m={exports:{}};M[n].f(m,R);M[n].e=m.exports;}return M[n].e;}
@@ -1978,6 +1978,7 @@ Object.assign(FOIL_FIT, {synth:"Not for foil", galaxy:"Not for foil", mosaic:"No
 
 function centerStack(ctx, lines, cx, cy, gap){
   if (!lines.length) return;
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";   // measure with the alignment used to draw
   const m = lines.map(l => { ctx.font = l.font; const t = ctx.measureText(l.t);
     return {a:t.actualBoundingBoxAscent, d:t.actualBoundingBoxDescent, l:t.actualBoundingBoxLeft, r:t.actualBoundingBoxRight}; });
   let y = cy - (m.reduce((s, x) => s + x.a + x.d, 0) + gap*(lines.length-1)) / 2;
@@ -2023,6 +2024,8 @@ function drawSeal(ctx, cx, cy, d){
   ctx.fillStyle = SEAL_ORANGE; ctx.fill(sealPath2D);
   ctx.fillStyle = SEAL_NAVY; ctx.beginPath(); ctx.arc(100,100,76,0,7); ctx.fill();
   const ini = cleanInitials(settings.initials) || "FMQ";
+  // measure with the same alignment used to draw; whatever was drawn before may have left it "center"
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   let fs = 48; ctx.font = `700 ${fs}px Fredoka, Oswald, sans-serif`;
   while (fs > 10 && ctx.measureText(ini).width > 118){ fs -= 1; ctx.font = `700 ${fs}px Fredoka, Oswald, sans-serif`; }
   // center on the letters' visible shape (cap height, left to right ink) rather than font metrics
