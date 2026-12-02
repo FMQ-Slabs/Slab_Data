@@ -2321,7 +2321,7 @@ function route(){
     .filter(r=>r[1]).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1]).replace(/\n/g,"<br>")}</td></tr>`).join("");
   body.innerHTML = `
     <div class="certHead">${logoKind()==="seal" ? sealSVG(76) : (logoKind()==="image" && settings.logo ? `<img src="${esc(settings.logo)}" alt="">` : "")}${logoKind()!=="seal" && cleanInitials(settings.initials)?`<span class="ini" style="background:${c};color:${onC}">${esc(cleanInitials(settings.initials))}</span>`:""}<div class="b">${esc(settings.brand||"")}</div></div>
-    <span class="verified" style="background:${c};color:${onC}">✓ ${cleanInitials(settings.initials) ? esc(cleanInitials(settings.initials))+" cert verified" : "In this collection"}</span>
+    <span class="verified" style="background:${c};color:${onC}">✓ ${cleanInitials(settings.initials) ? esc(cleanInitials(settings.initials))+" cert approved" : "In this collection"}</span>
     <div class="certNo">CERT #${esc(L.cert)}</div>
     ${(L.grade||L.cond)?`<div class="gradeBig" style="background:${c};color:${onC}"><div class="g">${esc(L.grade||"")}</div><div class="c">${esc(L.cond||"")}</div></div>`:""}
     <div class="preview"><canvas id="certCanvas"></canvas>${qrOnBack() && !PUBLIC ?'<div style="height:10px"></div><canvas id="certCanvasBack"></canvas>':''}</div>
