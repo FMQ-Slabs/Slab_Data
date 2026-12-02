@@ -2326,7 +2326,7 @@ function route(){
     ${(L.grade||L.cond)?`<div class="gradeBig" style="background:${c};color:${onC}"><div class="g">${esc(L.grade||"")}</div><div class="c">${esc(L.cond||"")}</div></div>`:""}
     <div class="preview"><canvas id="certCanvas"></canvas>${qrOnBack() && !PUBLIC ?'<div style="height:10px"></div><canvas id="certCanvasBack"></canvas>':''}</div>
     <table class="stats">${rows}</table>
-    <p class="note">Grade assigned by ${esc(settings.brand||"the collection owner")}${cleanInitials(settings.initials)?" ("+esc(cleanInitials(settings.initials))+")":""}.</p>`;
+    <p class="note"><b>Novelty collector label.</b> This grade was assigned by ${esc(settings.brand||"the collection owner")}${cleanInitials(settings.initials)?" ("+esc(cleanInitials(settings.initials))+")":""} for display and fun. It is not a professional or official grade and is not backed by a third-party grading company.</p>`;
   document.title = `${cleanInitials(settings.initials)||"Cert"} ${L.cert}`;
   const cw = Math.min(settings.w*160, body.clientWidth-60) + "px";
   const cv = $("certCanvas"); renderTo(cv, L, 160*(window.devicePixelRatio||1)); cv.style.width = cw;
